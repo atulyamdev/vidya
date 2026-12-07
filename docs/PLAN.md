@@ -1,0 +1,174 @@
+# Vidya — Plan
+
+Vidya (विद्या, "knowledge") is a single installable Chromebook app that holds many small
+learning activities for one child. Parents curate the content; the child plays offline,
+with touch, without ads, accounts or tracking.
+
+## 1. Goals and non-goals
+
+**Goals**
+- One app icon on the Chromebook shelf; inside it, a launcher of big activity tiles.
+- Touch-first (finger and stylus), landscape and tablet mode.
+- Works fully offline once installed; the child never needs the internet.
+- Parents add learning images (planets, continents, lab equipment…) once, and every
+  activity can reuse them.
+- Adding a new activity is cheap: one folder, one manifest entry, shared building blocks.
+
+**Non-goals (for now)**
+- Multiple children / user accounts, cloud sync, backend servers.
+- Publishing to the Play Store.
+- Anything that sends the child's data off the device.
+
+## 2. Platform decision
+
+Vidya is a **Progressive Web App (PWA)**: a website that Chrome installs as an app.
+
+| Choice | Why |
+|---|---|
+| PWA over Android app | No store, no developer fees, no Developer Mode; updates are automatic |
+| Vite + React + TypeScript | Fast dev loop, huge ecosystem, easy for Claude to extend |
+| `vite-plugin-pwa` | Generates the service worker and manifest (offline + install) |
+| IndexedDB (via `idb-keyval` or Dexie) | Stores images, drawings and progress on the device |
+| Canvas 2D + Pointer Events | Drawing/touch for finger and stylus, including pressure |
+| GitHub Pages + GitHub Actions | Free https hosting straight from this repo |
+
+> GitHub Pages on a free account needs the repo to be **public**. The code holds no
+> personal data (the child's images and drawings live only on the Chromebook), so that
+> is fine. If you prefer it private, use Cloudflare Pages or Netlify instead (also free).
+
+## 3. Architecture
+
+```
+vidya/
+├─ public/
+│  ├─ icons/                 app icons (192, 512, maskable)
+│  └─ packs/                 built-in content packs
+│     ├─ planets/            pack.json + images (+ license info)
+│     ├─ continents/
+│     └─ lab-equipment/
+├─ src/
+│  ├─ main.tsx               boot, router, service-worker registration
+│  ├─ shell/                 launcher (home screen), top bar, routing, parent gate
+│  ├─ kit/                   shared building blocks used by every activity
+│  │  ├─ canvas/             drawing engine: brushes, flood fill, undo, export
+│  │  ├─ vision/             edge detection, contour → dots
+│  │  ├─ library/            image library: packs + parent images, tags
+│  │  ├─ storage/            IndexedDB wrappers (images, artworks, progress)
+│  │  ├─ ui/                 big buttons, colour palette, cards, dialogs
+│  │  ├─ feedback/           sounds, speech (read names aloud), stickers/confetti
+│  │  └─ sources/            image search (Wikimedia Commons, Openverse), upload, URL
+│  ├─ parent/                parent zone: library manager, settings, progress
+│  └─ apps/                  one folder per activity
+│     ├─ registry.ts         list of activities (lazy-loaded)
+│     ├─ dot-draw/
+│     ├─ coloring/
+│     └─ …
+└─ docs/
+```
+
+### Activity contract
+
+Every activity is a folder in `src/apps/<id>/` with an `index.tsx` default-exporting a
+React component, plus one entry in `src/apps/registry.ts`:
+
+```ts
+{
+  id: 'dot-draw',
+  title: 'Dot & Draw',
+  icon: '/icons/apps/dot-draw.svg',
+  color: '#FFB347',
+  ages: [4, 8],
+  subjects: ['art', 'science'],
+  usesLibrary: true,            // needs images from the shared library
+  load: () => import('./dot-draw'),
+}
+```
+
+The shell gives each activity: the chosen library image (if any), `kit` services,
+`onExit()`, and `saveProgress()`. Activities never talk to the network.
+
+### Shared image library
+
+All activities draw from one library:
+- **Built-in packs** shipped in `public/packs/` (openly licensed, credits in `pack.json`).
+- **Parent-added images** stored in IndexedDB, each with a title, tags (e.g. `planet`,
+  `continent`), and an optional "spoken name" for read-aloud.
+
+Ways a parent can add images (parent zone only):
+1. Upload from the device. On ChromeOS the file picker already includes **Google Drive**.
+2. Search **Wikimedia Commons** / **Openverse** (free, no key, openly licensed).
+3. Paste an image link (works when the site allows it; otherwise download and upload).
+4. Take a photo with the camera (e.g. of a drawing in a book).
+
+### Parent zone
+
+Behind a parent gate (a PIN, or a "hold for 3 seconds + simple sum" check):
+- Library manager: add, tag, delete images; preview dot generation.
+- Settings: which activities are visible, sound on/off, optional session time limit.
+- Gallery and progress: the child's artwork and what was played.
+- Backup: export/import everything as one file (to save to Drive).
+
+### Kid-safe UX rules
+- Touch targets ≥ 64 px; no small text-only controls.
+- Works for a pre-reader: icons, colours, and spoken prompts rather than text.
+- No dead ends: a big Home button is always visible; no confirmation dialogs for the child.
+- Nothing leaves the device; no external links in kid mode.
+
+## 4. Roadmap
+
+### Phase 0 — Foundation
+- Vite + React + TS scaffold, PWA (manifest, icons, offline cache).
+- Shell: launcher with activity tiles, Home button, parent gate.
+- `kit/storage`, `kit/ui` basics.
+- GitHub Actions deploy to GitHub Pages; install on the Chromebook.
+
+**Done when:** the empty launcher installs on the Chromebook and opens offline.
+
+### Phase 1 — Dot & Draw (first activity) + image library
+- Parent: upload, web search, paste link; tag and title images.
+- Dot generation: edge detection → contours → evenly spaced dots, with sliders for
+  spacing and detail, faint-guide toggle, live preview.
+- Child: trace the dots, then colour (brush, crayon, bucket fill, eraser, undo).
+- Save artwork to the gallery.
+- Starter packs: planets, continents, lab equipment.
+
+### Phase 2 — Reuse the drawing engine
+- **Coloring Book**: line art with bucket fill that stays inside the lines.
+- **Trace Letters & Numbers**: dotted A–Z, 0–9 (and optionally Hindi/regional scripts),
+  stroke-order hints.
+- **Jigsaw**: any library image cut into 4 / 9 / 16 pieces.
+
+### Phase 3 — Learning games on the same library
+- **Memory Match**: flip cards to pair images (or image ↔ spoken name).
+- **Label It**: drag names onto a picture (planets in order, continents on a world map,
+  parts of a microscope).
+- **Flashcards**: big picture, name read aloud (Web Speech API), "tap the Mars" quiz.
+- **Sort It**: drag items into groups (planets vs. moons, land vs. water animals).
+
+### Phase 4 — Motivation and parent insight
+- Sticker book: earn stickers for finishing activities.
+- Parent dashboard: time per activity, items learned, artwork timeline.
+- Backup/restore to a file (save to Drive).
+
+### Ideas backlog
+Solar-system explorer (tap planets, scale and order) · pattern/sequence puzzles ·
+counting and simple maths · music/rhythm pad · story builder with stickers ·
+spot-the-difference generated from library images.
+
+## 5. Delivery and installing on the Chromebook
+
+1. Pushes to `main` build and deploy to `https://atulyamdev.github.io/vidya/` via
+   GitHub Actions.
+2. On the Chromebook, open that address in Chrome → **Install** icon in the address bar
+   (or ⋮ → Cast, save, and share → Install page as app). Pin it to the shelf.
+3. If the child uses a **Family Link** (supervised) account: allow the site in Family Link,
+   then install while signed in as the child.
+4. Updates arrive automatically the next time the app is opened online; the app shows a
+   small "new version ready" prompt in the parent zone.
+
+## 6. Working style
+
+- One activity per branch / pull request; `main` is always installable.
+- Each activity starts as an MVP the child can try within a session, then gets polish
+  from watching the child use it.
+- New activities follow [ADDING_AN_ACTIVITY.md](ADDING_AN_ACTIVITY.md).
