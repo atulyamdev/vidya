@@ -1,0 +1,116 @@
+/* ---------- Choose pieces ---------- */
+.jig-size {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 24px;
+}
+.jig-size h1 { font-size: 2rem; }
+.jig-size__options { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.jig-size__btn {
+  border: none;
+  background: #fff;
+  border-radius: 28px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--line), 0 10px 24px rgb(0 0 0 / 0.07);
+  transition: transform 0.08s ease;
+}
+.jig-size__btn:active { transform: translateY(3px) scale(0.97); }
+.jig-size__preview {
+  --size: clamp(140px, 22vw, 220px);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 14px;
+  background-color: #fff;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  /* Grid lines showing how it will be cut. */
+  box-shadow: inset 0 0 0 3px #EFE6D6;
+  position: relative;
+  background-image: var(--img);
+}
+.jig-size__preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background-image:
+    linear-gradient(to right, rgb(255 138 61 / 0.9) 3px, transparent 3px),
+    linear-gradient(to bottom, rgb(255 138 61 / 0.9) 3px, transparent 3px);
+  background-size: calc(100% / var(--n)) calc(100% / var(--n));
+  background-position: -1.5px -1.5px;
+}
+.jig-size__label { font-size: 2rem; font-weight: 800; color: var(--ink); }
+
+/* ---------- Puzzle ---------- */
+.jig {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 104px 24px 24px 24px;
+  position: relative;
+}
+.jig__area { position: relative; min-width: 0; min-height: 0; touch-action: none; }
+.jig__board {
+  position: absolute;
+  border-radius: 12px;
+  background-color: #fff;
+  background-size: 100% 100%;
+  box-shadow: 0 0 0 3px #EFE6D6, 0 6px 24px rgb(43 35 64 / 0.1);
+}
+/* Faded picture + cut lines on the board, so children can see where pieces go. */
+.jig__board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.8);
+}
+.jig__board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #E6DCF2 2px, transparent 2px),
+    linear-gradient(to bottom, #E6DCF2 2px, transparent 2px);
+  background-size: calc(100% / var(--n)) calc(100% / var(--n));
+}
+.jig__piece {
+  position: absolute;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #fff, 0 6px 14px rgb(43 35 64 / 0.25);
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.jig__piece.is-dragging { cursor: grabbing; transform: scale(1.06); box-shadow: 0 0 0 3px var(--accent), 0 14px 30px rgb(43 35 64 / 0.3); }
+.jig__piece.is-placed { border-radius: 0; box-shadow: none; cursor: default; transition: left 0.15s ease, top 0.15s ease; }
+.jig__side { display: flex; flex-direction: column; gap: 12px; }
+.jig__done {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  z-index: 1001;
+  padding: 14px;
+  background: rgb(255 248 236 / 0.92);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgb(43 35 64 / 0.2);
+}
+@media (orientation: portrait) {
+  .jig { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .jig__side { flex-direction: row; justify-content: center; }
+  .jig__done { bottom: 120px; }
+}

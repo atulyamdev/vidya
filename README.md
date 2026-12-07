@@ -17,7 +17,10 @@ built around pictures a parent chooses (planets, continents, science equipmentâ€
 - **Phase 1 (Dot & Draw + picture library):** done: parents add pictures (upload/Drive,
   Wikimedia or Openverse search, link) and tune their dots; kids join the dots, colour,
   undo, and save to the gallery. Built-in packs: Space (7) and Science lab (8).
-- Next: Phase 2 (Colouring Book, Trace Letters & Numbers, Jigsaw).
+- **Phase 2 (Colouring Book, Trace Letters & Numbers, Jigsaw):** done, plus lighter dots
+  that colour hides, a colour chooser, print / save as PDF, and 103 built-in pictures
+  in 9 packs.
+- Next: Phase 3 (Memory Match, Label It, Flashcards, Sort It).
 
 ## Develop
 

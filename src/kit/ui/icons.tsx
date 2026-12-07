@@ -87,3 +87,31 @@ export const PlusIcon = () => (
     <path d="M12 5v14M5 12h14" />
   </svg>
 );
+
+export const PrinterIcon = () => (
+  <svg {...common}>
+    <path d="M7 9V3.5h10V9" />
+    <rect x="3.5" y="9" width="17" height="8" rx="2" />
+    <rect x="7" y="14" width="10" height="6.5" rx="1" />
+    <path d="M17 12h.01" />
+  </svg>
+);
+
+export const DownloadIcon = () => (
+  <svg {...common}>
+    <path d="M12 4v11M7 10.5l5 5 5-5" />
+    <path d="M5 19.5h14" />
+  </svg>
+);
+
+export const ArrowLeftIcon = () => (
+  <svg {...common}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </svg>
+);
+
+export const ArrowRightIcon = () => (
+  <svg {...common}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);

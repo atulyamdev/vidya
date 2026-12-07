@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_DOTS, dotSettings, getImage, imageUrl, removeImage, updateImage, type DotSettings, type LibraryImage } from '../kit/library';
-import { dotOverlay, useDotPicture, type DotPicture } from '../kit/vision';
+import { dotLayer, useDotPicture, type DotPicture } from '../kit/vision';
+import { downloadImage, fileNameFor, printImage } from '../kit/print';
 import { BigButton, Toggle } from '../kit/ui';
 import { navigate } from '../shell/router';
 
@@ -130,6 +131,14 @@ export function ImagePage({ id }: { id: string }) {
         )}
 
         <div className="img-page__actions">
+          <BigButton variant="secondary" disabled={!pic} onClick={async () => pic && printImage(await dotSheet(pic, s.guide), img.title, img.title)}>
+            Print dot sheet
+          </BigButton>
+          <BigButton variant="secondary" disabled={!pic} onClick={async () => pic && downloadImage(await dotSheet(pic, s.guide), fileNameFor(`${img.title}-dots`))}>
+            Save dot sheet
+          </BigButton>
+        </div>
+        <div className="img-page__actions">
           <BigButton onClick={save}>{saved ? 'Saved ✓' : 'Save'}</BigButton>
           <BigButton variant="ghost" onClick={remove}>
             {own ? 'Delete picture' : 'Reset dots'}
@@ -190,11 +199,26 @@ function DotPreview({ pic, guide }: { pic?: DotPicture; guide: boolean }) {
     const ctx = c.getContext('2d')!;
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, c.width, c.height);
-    dotOverlay(pic, guide).draw(ctx, c.width, c.height, dpr);
+    dotLayer(pic, guide, { dotColor: '#8F88A6' }).draw(ctx, c.width, c.height, dpr);
   }, [pic, guide]);
   return (
     <div className="dot-preview">
       {pic ? <canvas ref={ref} /> : <div className="spinner" />}
     </div>
   );
+}
+
+/** A large printable page of the dots (darker than on screen, so they show on paper). */
+async function dotSheet(pic: DotPicture, guide: boolean): Promise<Blob> {
+  const long = 2400;
+  const w = pic.aspect >= 1 ? long : Math.round(long * pic.aspect);
+  const h = pic.aspect >= 1 ? Math.round(long / pic.aspect) : long;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, w, h);
+  dotLayer(pic, guide, { dotColor: '#6E6785', dotSize: 0.0055, guideColor: 'rgba(43, 35, 64, 0.18)' }).draw(ctx, w, h, 3);
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Could not make the sheet'))), 'image/png'));
 }

@@ -13,9 +13,11 @@ export interface Settings {
   soundOn: boolean;
   /** Activity ids a parent has hidden from the launcher. */
   hiddenActivities: string[];
+  /** Show a Print button in the drawing activities (the print dialog still asks first). */
+  kidPrint: boolean;
 }
 
-const DEFAULT_SETTINGS: Settings = { soundOn: true, hiddenActivities: [] };
+const DEFAULT_SETTINGS: Settings = { soundOn: true, hiddenActivities: [], kidPrint: true };
 const SETTINGS_KEY = 'settings';
 
 let cache: Settings | undefined;

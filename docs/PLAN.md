@@ -140,11 +140,21 @@ use their dark lines, photos use their strongest edges (adaptive threshold); lin
 thinned to 1 px, specks dropped, chains traced, and a dot placed every *spacing* px.
 Parents tune *Picture type*, *Detail*, *Dots* and a *faint outline* per picture.
 
-### Phase 2 — Reuse the drawing engine
+### Phase 2 — Reuse the drawing engine ✅
 - **Coloring Book**: line art with bucket fill that stays inside the lines.
-- **Trace Letters & Numbers**: dotted A–Z, 0–9 (and optionally Hindi/regional scripts),
-  stroke-order hints.
-- **Jigsaw**: any library image cut into 4 / 9 / 16 pieces.
+- **Trace Letters & Numbers**: dotted A–Z, a–z, 0–9 on handwriting lines, a green start
+  dot, read-aloud ("A is for Apple"), and a cheer once the dots are covered.
+  Later: stroke-order hints, Hindi/regional scripts.
+- **Jigsaw**: any library picture, or one of the child's saved drawings, cut into
+  4 / 9 / 16 pieces that snap into place.
+- Shared studio (`src/kit/canvas/PaintStudio.tsx`): palette + "more colours" chooser
+  (72 swatches and a custom picker), brush sizes, fill, eraser, undo, autosave,
+  ⭐ save to gallery, 🖨 print (Chrome's dialog also offers *Save as PDF*).
+- Dots now sit *under* the paint in light grey, so colouring over them hides them.
+- Parents: print or save any gallery drawing, and print/save a dot sheet for paper
+  practice; a setting hides the kids' print button.
+- Built-in packs grew to 103 outline drawings in 9 packs: Space, Science, My body,
+  Computers & gadgets, Vehicles, Around the house, Nature & weather, Food, Animals.
 
 ### Phase 3 — Learning games on the same library
 - **Memory Match**: flip cards to pair images (or image ↔ spoken name).

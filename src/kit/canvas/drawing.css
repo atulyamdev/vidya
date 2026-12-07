@@ -22,4 +22,4 @@
 }
 .board__paint { touch-action: none; cursor: crosshair; }
 .board__paint--fill { cursor: cell; }
-.board__overlay { pointer-events: none; }
+.board__layer { pointer-events: none; }

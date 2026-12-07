@@ -93,6 +93,13 @@ export function ParentHome({ onChangePin, updates }: { onChangePin: () => void; 
             </div>
             <div className="row">
               <div className="row__text">
+                <strong>Print button for kids</strong>
+                <span>Shows 🖨 in the drawing activities. Chrome's print dialog still asks before printing.</span>
+              </div>
+              <Toggle label="Print button for kids" checked={settings.kidPrint} onChange={(v) => updateSettings({ kidPrint: v })} />
+            </div>
+            <div className="row">
+              <div className="row__text">
                 <strong>Parent PIN</strong>
                 <span>Protects this screen</span>
               </div>

@@ -7,15 +7,17 @@ export type Tool = 'brush' | 'fill' | 'eraser';
 export interface DrawingBoardHandle {
   undo: () => boolean;
   clear: () => void;
-  /** Picture as the child sees it (paper + paint + overlay). */
+  /** Picture as the child sees it (paper + underlay + paint + overlay). */
   exportPng: () => Promise<Blob>;
   /** Just the paint layer, for "carry on later". */
   paintPng: () => Promise<Blob>;
   loadPaint: (blob: Blob) => Promise<void>;
+  /** Share (0–1) of the given normalised points [x0,y0,x1,y1…] that have paint near them. */
+  coverage: (points: Float32Array, radiusFrac?: number) => number;
 }
 
-export interface OverlayPainter {
-  /** Draw dots/outline etc. on top of the paint, in canvas pixels. */
+export interface LayerPainter {
+  /** Draw this layer, in canvas pixels. */
   draw: (ctx: CanvasRenderingContext2D, w: number, h: number, scale: number) => void;
   /** Lines the bucket fill must not cross (drawn opaque into a mask). */
   walls?: (ctx: CanvasRenderingContext2D, w: number, h: number, scale: number) => void;
@@ -25,10 +27,12 @@ const MAX_UNDO = 15;
 
 /**
  * A paper-sized canvas for finger or stylus painting.
- * Layers (bottom → top): white paper, the child's paint, an overlay (dots, guide).
+ * Layers (bottom → top): white paper, underlay (e.g. light dots that colour covers),
+ * the child's paint, overlay (e.g. colouring-page lines that stay on top).
  */
 export function DrawingBoard({
   aspect,
+  underlay,
   overlay,
   tool,
   color,
@@ -38,7 +42,8 @@ export function DrawingBoard({
   ref,
 }: {
   aspect: number;
-  overlay?: OverlayPainter;
+  underlay?: LayerPainter;
+  overlay?: LayerPainter;
   tool: Tool;
   color: string;
   /** Brush width in CSS pixels. */
@@ -50,8 +55,9 @@ export function DrawingBoard({
   ref?: Ref<DrawingBoardHandle>;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const underRef = useRef<HTMLCanvasElement>(null);
   const paintRef = useRef<HTMLCanvasElement>(null);
-  const overlayRef = useRef<HTMLCanvasElement>(null);
+  const overRef = useRef<HTMLCanvasElement>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   const undoStack = useRef<ImageData[]>([]);
   const active = useRef<{ id: number; last: { x: number; y: number }; pen: boolean } | null>(null);
@@ -74,7 +80,7 @@ export function DrawingBoard({
     return () => ro.disconnect();
   }, [aspect]);
 
-  // Resize canvases, keeping what was painted.
+  // Resize canvases, keeping what was painted; redraw the fixed layers.
   useEffect(() => {
     if (!box) return;
     const paint = paintRef.current!;
@@ -87,17 +93,21 @@ export function DrawingBoard({
       if (keep) paint.getContext('2d')!.drawImage(keep, 0, 0, W, H);
       undoStack.current = [];
     }
-    const ov = overlayRef.current!;
-    ov.width = W;
-    ov.height = H;
-    const octx = ov.getContext('2d')!;
-    octx.clearRect(0, 0, W, H);
-    overlay?.draw(octx, W, H, dpr);
+    for (const [canvas, painter] of [
+      [underRef.current!, underlay],
+      [overRef.current!, overlay],
+    ] as const) {
+      canvas.width = W;
+      canvas.height = H;
+      const c = canvas.getContext('2d')!;
+      c.clearRect(0, 0, W, H);
+      painter?.draw(c, W, H, dpr);
+    }
     if (!readyFired.current) {
       readyFired.current = true;
       onReady?.();
     }
-  }, [box, overlay, dpr]);
+  }, [box, underlay, overlay, dpr]);
 
   const ctx = () => paintRef.current!.getContext('2d', { willReadFrequently: true })!;
 
@@ -109,20 +119,24 @@ export function DrawingBoard({
 
   const toCanvas = (e: { clientX: number; clientY: number }) => {
     const r = paintRef.current!.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) / r.width) * paintRef.current!.width, y: ((e.clientY - r.top) / r.height) * paintRef.current!.height };
+    return {
+      x: ((e.clientX - r.left) / r.width) * paintRef.current!.width,
+      y: ((e.clientY - r.top) / r.height) * paintRef.current!.height,
+    };
   };
 
   const wallsMask = useCallback((): Uint8Array | undefined => {
-    if (!overlay?.walls) return undefined;
+    const painters = [underlay?.walls, overlay?.walls].filter(Boolean) as NonNullable<LayerPainter['walls']>[];
+    if (!painters.length) return undefined;
     const c = paintRef.current!;
     const off = new OffscreenCanvas(c.width, c.height);
     const octx = off.getContext('2d')! as unknown as CanvasRenderingContext2D;
-    overlay.walls(octx, c.width, c.height, dpr);
+    for (const walls of painters) walls(octx, c.width, c.height, dpr);
     const { data } = octx.getImageData(0, 0, c.width, c.height);
     const mask = new Uint8Array(c.width * c.height);
     for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] > 100 ? 1 : 0;
     return mask;
-  }, [overlay, dpr]);
+  }, [underlay, overlay, dpr]);
 
   const strokeStyle = (pressure: number, pen: boolean) => {
     const c = ctx();
@@ -175,7 +189,7 @@ export function DrawingBoard({
     const a = active.current;
     if (!a || a.id !== e.pointerId) return;
     if (a.pen) lastPenAt.current = performance.now();
-    const events = e.nativeEvent.getCoalescedEvents?.() ?? [e.nativeEvent];
+    const events = e.nativeEvent.getCoalescedEvents?.() ?? [];
     for (const ev of events.length ? events : [e.nativeEvent]) {
       const p = toCanvas(ev);
       const c = strokeStyle(ev.pressure, a.pen);
@@ -215,8 +229,9 @@ export function DrawingBoard({
       const o = out.getContext('2d')!;
       o.fillStyle = '#fff';
       o.fillRect(0, 0, out.width, out.height);
+      o.drawImage(underRef.current!, 0, 0);
       o.drawImage(paint, 0, 0);
-      o.drawImage(overlayRef.current!, 0, 0);
+      o.drawImage(overRef.current!, 0, 0);
       return toBlob(out);
     },
     paintPng: () => toBlob(paintRef.current!),
@@ -227,11 +242,35 @@ export function DrawingBoard({
       ctx().drawImage(bmp, 0, 0, c.width, c.height);
       undoStack.current = [];
     },
+    coverage: (points, radiusFrac = 0.012) => {
+      const c = paintRef.current!;
+      if (!points.length || !c.width) return 0;
+      const { data, width, height } = ctx().getImageData(0, 0, c.width, c.height);
+      const r = Math.max(2, Math.round(Math.min(width, height) * radiusFrac));
+      let hit = 0;
+      for (let i = 0; i < points.length; i += 2) {
+        const cx = Math.round(points[i] * width);
+        const cy = Math.round(points[i + 1] * height);
+        search: for (let dy = -r; dy <= r; dy += 2) {
+          for (let dx = -r; dx <= r; dx += 2) {
+            const x = cx + dx;
+            const y = cy + dy;
+            if (x < 0 || y < 0 || x >= width || y >= height) continue;
+            if (data[(y * width + x) * 4 + 3] > 128) {
+              hit++;
+              break search;
+            }
+          }
+        }
+      }
+      return hit / (points.length / 2);
+    },
   }));
 
   return (
     <div className="board" ref={frameRef}>
       <div className="board__paper" style={box ? { width: box.w, height: box.h } : { visibility: 'hidden' }}>
+        <canvas ref={underRef} className="board__layer" aria-hidden />
         <canvas
           ref={paintRef}
           className={`board__paint board__paint--${tool}`}
@@ -240,7 +279,7 @@ export function DrawingBoard({
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         />
-        <canvas ref={overlayRef} className="board__overlay" aria-hidden />
+        <canvas ref={overRef} className="board__layer" aria-hidden />
       </div>
     </div>
   );
@@ -255,5 +294,7 @@ function copyCanvas(src: HTMLCanvasElement): HTMLCanvasElement {
 }
 
 function toBlob(c: HTMLCanvasElement): Promise<Blob> {
-  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Could not export drawing'))), 'image/png'));
+  return new Promise((res, rej) =>
+    c.toBlob((b) => (b ? res(b) : rej(new Error('Could not export drawing'))), 'image/png'),
+  );
 }
