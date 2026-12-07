@@ -172,10 +172,21 @@ Parents tune *Picture type*, *Detail*, *Dots* and a *faint outline* per picture.
 - The launcher shows the app version (e.g. `v0.4.0`) so you can tell when an update
   has arrived.
 
-### Phase 4 — Motivation and parent insight
-- Sticker book: earn stickers for finishing activities.
-- Parent dashboard: time per activity, items learned, artwork timeline.
-- Backup/restore to a file (save to Drive).
+### Phase 4 — Motivation and parent insight ✅
+- **Stickers**: finishing something (a game, a traced letter, a ⭐-saved drawing) earns
+  a sticker with a "New sticker!" pop-up. Finishing the same thing again within
+  20 minutes gives none, so ⭐-tapping can't farm them. 72 emoji stickers on 6 pages
+  (Space, Animals, Ocean, Yummy, Things that go, Magic).
+- **My Stickers** (launcher): the sticker book; unfound stickers show as faint shapes,
+  new ones glow, duplicates show ×2.
+- **Progress** (parent zone): play time today / 7 days, per day and per activity, things
+  finished, stickers, "done so far" per activity, recent list, drawings by day.
+  Time only counts while the screen is visible and touched in the last 90 seconds.
+- **Backup & restore** (parent zone): one JSON file with everything (pictures, drawings,
+  stickers, progress, saved work, settings). Chrome's save window can put it straight
+  on Google Drive; restore replaces everything after a confirmation.
+- Code: `src/kit/progress/` (`recordFinish`, `usePlayTime`, stickers),
+  `src/kit/backup.ts`, `src/parent/ProgressPage.tsx`, `src/parent/BackupPage.tsx`.
 
 ### Ideas backlog
 Solar-system explorer (tap planets, scale and order) · pattern/sequence puzzles ·

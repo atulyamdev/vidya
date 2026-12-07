@@ -15,12 +15,14 @@
    - `playSound` (`tap`, `pop`, `flip`, `oops`, `cheer`…), `speak` and `confetti` in
      `kit/feedback`
    - the `done-bar` / `done-inline` classes for "Play again" at the end of a game
+   - `recordFinish(activityId, { item, title })` from `kit/progress` when the child
+     finishes something: it earns a sticker and shows on the parent Progress page
 6. **Check the kid-safe rules** (see [PLAN.md §3](PLAN.md#kid-safe-ux-rules)):
    - [ ] Touch targets ≥ 64 px; usable with a finger and a stylus
    - [ ] Playable without reading (icons, colour, spoken prompts)
    - [ ] Home button always visible; no dead ends
    - [ ] No network calls; works offline
-   - [ ] Progress/artwork saved through `kit/storage`
+   - [ ] Progress/artwork saved through `kit/storage`; finishes reported with `recordFinish`
 7. **Test** in Chrome device mode at 1366×768 landscape and in tablet portrait, then on
    the Chromebook itself.
 8. **Ship:** bump `version` in `package.json` (it shows on the launcher), open a pull

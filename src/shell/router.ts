@@ -9,8 +9,8 @@ export type Route =
   | { name: 'activity'; id: string }
   | { name: 'parent'; page?: ParentPage; arg?: string };
 
-export type ParentPage = 'home' | 'library' | 'add' | 'image' | 'gallery';
-const PARENT_PAGES: ParentPage[] = ['home', 'library', 'add', 'image', 'gallery'];
+export type ParentPage = 'home' | 'library' | 'add' | 'image' | 'gallery' | 'progress' | 'backup';
+const PARENT_PAGES: ParentPage[] = ['home', 'library', 'add', 'image', 'gallery', 'progress', 'backup'];
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);

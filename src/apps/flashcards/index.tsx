@@ -3,6 +3,7 @@ import type { ActivityProps } from '../types';
 import { imageUrl, useLibrary, type LibraryGroup, type LibraryImage } from '../../kit/library';
 import { TopicPicker, everythingGroup } from '../../kit/library/TopicPicker';
 import { confetti, playSound, speak } from '../../kit/feedback';
+import { recordFinish } from '../../kit/progress';
 import { BigButton, IconButton } from '../../kit/ui';
 import { ArrowLeftIcon, ArrowRightIcon, PicturesIcon, SpeakerIcon } from '../../kit/ui/icons';
 import { sample, shuffle } from '../../kit/random';
@@ -133,6 +134,7 @@ function Find({ topic, onBack }: { topic: LibraryGroup; onBack: () => void }) {
       confetti();
       playSound('cheer');
       speak('Well done!');
+      void recordFinish('flashcards', { item: topic.id, title: `Find it: ${topic.title} (${results.filter(Boolean).length}/${quiz.length} first try)` });
       return;
     }
     const t = setTimeout(() => ask(question.answer), 300);

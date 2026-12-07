@@ -15,6 +15,8 @@ export interface Settings {
   hiddenActivities: string[];
   /** Show a Print button in the drawing activities (the print dialog still asks first). */
   kidPrint: boolean;
+  /** When the parent last saved a backup file. */
+  lastBackupAt?: number;
 }
 
 const DEFAULT_SETTINGS: Settings = { soundOn: true, hiddenActivities: [], kidPrint: true };

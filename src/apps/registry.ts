@@ -85,6 +85,16 @@ export const activities: ActivityDef[] = [
     usesLibrary: false,
     load: () => import('./label-it'),
   },
+  {
+    id: 'stickers',
+    title: 'My Stickers',
+    icon: 'icons/apps/stickers.svg',
+    color: '#E8590C',
+    ages: [2, 8],
+    subjects: ['rewards'],
+    usesLibrary: false,
+    load: () => import('./stickers'),
+  },
 ];
 
 export function findActivity(id: string): ActivityDef | undefined {

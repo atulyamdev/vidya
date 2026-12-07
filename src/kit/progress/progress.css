@@ -1,0 +1,30 @@
+.sticker-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  border: none;
+  padding: 0;
+  background: rgb(43 35 64 / 0.25);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: sticker-fade 0.25s ease;
+}
+.sticker-pop__card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 28px 44px 22px;
+  background: #fff;
+  border-radius: 40px;
+  box-shadow: 0 10px 0 var(--line), 0 24px 60px rgb(43 35 64 / 0.3);
+  animation: sticker-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.sticker-pop__emoji { font-size: clamp(7rem, 22vmin, 11rem); line-height: 1.1; animation: sticker-wiggle 1.2s ease 0.6s 2; }
+.sticker-pop__label { font-size: 1.8rem; font-weight: 800; color: var(--accent-dark); }
+@keyframes sticker-fade { from { opacity: 0; } }
+@keyframes sticker-in { from { transform: scale(0.2) rotate(-20deg); opacity: 0; } }
+@keyframes sticker-wiggle {
+  25% { transform: rotate(-10deg) scale(1.05); }
+  75% { transform: rotate(10deg) scale(1.05); }
+}

@@ -4,6 +4,7 @@ import { PaintStudio } from '../../kit/canvas/PaintStudio';
 import type { LayerPainter } from '../../kit/canvas/DrawingBoard';
 import { makeDotPicture, type DotPicture } from '../../kit/vision';
 import { confetti, playSound, speak } from '../../kit/feedback';
+import { recordFinish } from '../../kit/progress';
 import { IconButton } from '../../kit/ui';
 import { ArrowLeftIcon, ArrowRightIcon } from '../../kit/ui/icons';
 import './trace.css';
@@ -146,6 +147,7 @@ function TraceScreen({
           confetti(60);
           playSound('cheer');
           speak(`Well done! You traced ${/\d/.test(ch) ? NUMBERS[Number(ch)] : ch}!`);
+          void recordFinish('trace', { item: ch, title: /\d/.test(ch) ? `Number ${ch}` : `Letter ${ch}` });
         }
       }}
       extraActions={

@@ -22,7 +22,9 @@ built around pictures a parent chooses (planets, continents, science equipmentâ€
   in 9 packs.
 - **Phase 3 (Memory Match, Flashcards, Sort It, Label It):** done; the launcher now
   shows the version number.
-- Next: Phase 4 (stickers, parent dashboard, backup/restore).
+- **Phase 4 (stickers, progress, backup):** done: stickers for finishing things, a sticker
+  book, a parent Progress page, and backup/restore to one file (e.g. on Google Drive).
+- Next: ideas backlog in the [plan](docs/PLAN.md#ideas-backlog).
 
 ## Develop
 

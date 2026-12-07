@@ -4,6 +4,7 @@ import { ColorChooser } from './ColorChooser';
 import { activityStore, saveArtwork, useSettings } from '../storage';
 import { printImage } from '../print';
 import { confetti, playSound, speak } from '../feedback';
+import { recordFinish } from '../progress';
 import { IconButton } from '../ui';
 import { BucketIcon, EraserIcon, PicturesIcon, PrinterIcon, StarIcon, TrashIcon, UndoIcon } from '../ui/icons';
 import './studio.css';
@@ -112,6 +113,7 @@ export function PaintStudio(p: PaintStudioProps) {
     confetti();
     playSound('cheer');
     speak(p.cheer ?? 'Great job! I saved your picture.');
+    void recordFinish(p.activityId, { item: p.imageId ?? p.workKey, title: p.title });
   };
 
   const onPrint = async () => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ActivityProps } from '../types';
 import { confetti, playSound, speak } from '../../kit/feedback';
+import { recordFinish } from '../../kit/progress';
 import { BigButton, IconButton } from '../../kit/ui';
 import { PicturesIcon, SpeakerIcon } from '../../kit/ui/icons';
 import { shuffle } from '../../kit/random';
@@ -66,7 +67,8 @@ function Game({ scene, onBack }: { scene: Scene; onBack: () => void }) {
     confetti();
     playSound('cheer');
     speak('You labelled everything!');
-  }, [done]);
+    void recordFinish('label-it', { item: scene.id, title: scene.title });
+  }, [done, scene.id, scene.title]);
 
   const slotAt = (x: number, y: number) => {
     for (const [label, el] of slotRefs.current) {

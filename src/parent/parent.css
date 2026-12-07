@@ -129,3 +129,41 @@
 .art-card figcaption span { color: var(--ink-soft); font-size: 0.9rem; }
 .art-card__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .art-card__actions .kit-btn { padding: 0 16px; font-size: 1rem; min-height: 52px; }
+
+/* ---------- Progress ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.stat { background: #fff; border-radius: 20px; padding: 16px 18px; display: grid; gap: 2px; box-shadow: 0 2px 10px rgb(43 35 64 / 0.06); }
+.stat__value { font-size: 1.8rem; font-weight: 800; }
+.stat__label { color: var(--ink-soft); font-weight: 700; }
+.stat__sub { color: var(--ink-soft); font-size: 0.88rem; }
+
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; height: 170px; align-items: end; }
+.days__col { height: 100%; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: end; gap: 4px; }
+.days__bar { width: min(100%, 44px); min-height: 4px; border-radius: 10px 10px 4px 4px; background: var(--accent); }
+.days__label { font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+.days__value { font-size: 0.8rem; color: var(--ink-soft); min-height: 1em; }
+
+.bars { display: grid; gap: 10px; margin-top: 8px; }
+.bars__row { display: grid; grid-template-columns: minmax(120px, 180px) 1fr auto; gap: 12px; align-items: center; }
+.bars__name { font-weight: 700; }
+.bars__track { height: 16px; border-radius: 999px; background: #F3EFF9; overflow: hidden; }
+.bars__fill { display: block; height: 100%; border-radius: 999px; min-width: 6px; }
+.bars__value { color: var(--ink-soft); font-weight: 600; min-width: 70px; text-align: right; }
+
+.learned { display: grid; gap: 8px; }
+.learned + .learned { margin-top: 6px; }
+.learned__n { color: var(--ink-soft); font-weight: 600; }
+.chip--static { display: inline-flex; align-items: center; cursor: default; min-height: 36px; font-size: 0.95rem; }
+
+.recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.recent li { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #F1EDF7; }
+.recent__when { min-width: 70px; color: var(--ink-soft); font-size: 0.92rem; }
+.recent__what { flex: 1; }
+.recent__sticker { font-size: 1.6rem; }
+
+.timeline__day { display: grid; gap: 8px; }
+.timeline__date { font-weight: 700; color: var(--ink-soft); }
+.timeline__thumbs { display: flex; flex-wrap: wrap; gap: 10px; }
+.timeline__thumb { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 14px; box-shadow: 0 0 0 2px #F1EDF7; }
+
+.restore-confirm { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: #FFF4E6; }

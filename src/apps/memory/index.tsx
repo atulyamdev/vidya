@@ -3,6 +3,7 @@ import type { ActivityProps } from '../types';
 import { imageUrl, useLibrary, type LibraryGroup, type LibraryImage } from '../../kit/library';
 import { TopicPicker, everythingGroup } from '../../kit/library/TopicPicker';
 import { confetti, playSound, speak } from '../../kit/feedback';
+import { recordFinish } from '../../kit/progress';
 import { BigButton, IconButton } from '../../kit/ui';
 import { PicturesIcon } from '../../kit/ui/icons';
 import { sample, shuffle } from '../../kit/random';
@@ -83,6 +84,7 @@ function Game({ topic, pairs, onTopic, onSize }: { topic: LibraryGroup; pairs: n
       confetti();
       playSound('cheer');
       speak('You found them all!');
+      void recordFinish('memory', { item: `${topic.id}#${pairs}`, title: `${topic.title} (${pairs * 2} cards)` });
     }, 500);
     return () => clearTimeout(t);
   }, [done]);

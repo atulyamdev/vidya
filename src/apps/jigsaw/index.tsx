@@ -4,6 +4,7 @@ import { imageUrl, loadImageElement, type LibraryGroup, type LibraryImage } from
 import { PicturePicker } from '../../kit/library/PicturePicker';
 import { useArtworks } from '../../kit/storage';
 import { confetti, playSound, speak } from '../../kit/feedback';
+import { recordFinish } from '../../kit/progress';
 import { BigButton, IconButton } from '../../kit/ui';
 import { PicturesIcon } from '../../kit/ui/icons';
 import './jigsaw.css';
@@ -147,8 +148,9 @@ function Puzzle({
       confetti();
       playSound('cheer');
       speak(`You did it! ${image.title}!`);
+      void recordFinish('jigsaw', { item: `${image.id}#${n}`, title: `${image.title} (${n * n} pieces)` });
     }
-  }, [done, image.title]);
+  }, [done, image.id, image.title, n]);
 
   // Layout: board on one side, tray of loose pieces on the other.
   const layout = useMemo(() => {

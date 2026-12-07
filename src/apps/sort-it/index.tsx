@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ActivityProps } from '../types';
 import { imageUrl, useLibrary, type LibraryImage } from '../../kit/library';
 import { confetti, playSound, speak } from '../../kit/feedback';
+import { recordFinish } from '../../kit/progress';
 import { BigButton, IconButton } from '../../kit/ui';
 import { PicturesIcon, SpeakerIcon } from '../../kit/ui/icons';
 import { sample, shuffle } from '../../kit/random';
@@ -99,7 +100,8 @@ function Game({ sort, byId, onBack }: { sort: SortDef; byId: Map<string, Library
     confetti();
     playSound('cheer');
     speak('All sorted! Well done!');
-  }, [finished]);
+    void recordFinish('sort-it', { item: sort.id, title: sort.title });
+  }, [finished, sort.id, sort.title]);
 
   const binAt = (x: number, y: number) =>
     binRefs.current.findIndex((el) => {

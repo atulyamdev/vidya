@@ -3,6 +3,8 @@ import { findActivity } from '../apps/registry';
 import type { ActivityProps } from '../apps/types';
 import { BigButton, IconButton } from '../kit/ui';
 import { HomeIcon } from '../kit/ui/icons';
+import { usePlayTime } from '../kit/progress';
+import { StickerPop } from '../kit/progress/StickerPop';
 import { navigate } from './router';
 
 const lazyCache = new Map<string, ComponentType<ActivityProps>>();
@@ -11,6 +13,7 @@ const lazyCache = new Map<string, ComponentType<ActivityProps>>();
 export function ActivityHost({ id }: { id: string }) {
   const def = findActivity(id);
   const goHome = () => navigate({ name: 'home' });
+  usePlayTime(def?.id);
 
   const Activity = useMemo(() => {
     if (!def) return null;
@@ -32,6 +35,7 @@ export function ActivityHost({ id }: { id: string }) {
       ) : (
         <Oops onHome={goHome} />
       )}
+      <StickerPop />
     </div>
   );
 }

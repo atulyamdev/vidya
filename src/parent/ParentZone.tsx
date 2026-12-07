@@ -6,6 +6,8 @@ import { GalleryPage } from './GalleryPage';
 import { ImagePage } from './ImagePage';
 import { LibraryPage } from './LibraryPage';
 import { ParentHome, type UpdateState } from './ParentHome';
+import { ProgressPage } from './ProgressPage';
+import { BackupPage } from './BackupPage';
 import './parent.css';
 
 export type { UpdateState };
@@ -16,6 +18,8 @@ const TITLES: Record<ParentPage, string> = {
   add: 'Add pictures',
   image: 'Picture & dots',
   gallery: 'Gallery',
+  progress: 'Progress',
+  backup: 'Backup & restore',
 };
 
 /** Grown-up area. Reached only through the ParentGate. */
@@ -52,6 +56,8 @@ export function ParentZone({
         {page === 'add' && <AddPage />}
         {page === 'image' && arg && <ImagePage id={arg} />}
         {page === 'gallery' && <GalleryPage />}
+        {page === 'progress' && <ProgressPage />}
+        {page === 'backup' && <BackupPage />}
       </div>
     </main>
   );

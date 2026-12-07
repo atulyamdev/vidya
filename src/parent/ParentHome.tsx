@@ -42,7 +42,7 @@ export function ParentHome({ onChangePin, updates }: { onChangePin: () => void; 
               <div className="row__text">
                 <strong>Picture library</strong>
                 <span>
-                  {myPictures} of your own · plus built-in space and science pictures. Add from your Chromebook,
+                  {myPictures} of your own · plus 103 built-in pictures. Add from your Chromebook,
                   Google Drive, a web search or a link.
                 </span>
               </div>
@@ -55,6 +55,30 @@ export function ParentHome({ onChangePin, updates }: { onChangePin: () => void; 
               </div>
               <BigButton variant="secondary" onClick={() => navigate({ name: 'parent', page: 'gallery' })}>
                 View
+              </BigButton>
+            </div>
+          </section>
+
+          <section className="card">
+            <h2>Progress &amp; backup</h2>
+            <div className="row">
+              <div className="row__text">
+                <strong>Progress</strong>
+                <span>Play time, finished games, stickers and drawings</span>
+              </div>
+              <BigButton onClick={() => navigate({ name: 'parent', page: 'progress' })}>Open</BigButton>
+            </div>
+            <div className="row">
+              <div className="row__text">
+                <strong>Backup &amp; restore</strong>
+                <span>
+                  {settings.lastBackupAt
+                    ? `Last backup ${new Date(settings.lastBackupAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`
+                    : 'No backup yet: save one to Google Drive'}
+                </span>
+              </div>
+              <BigButton variant="secondary" onClick={() => navigate({ name: 'parent', page: 'backup' })}>
+                Open
               </BigButton>
             </div>
           </section>
