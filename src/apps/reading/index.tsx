@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ActivityProps } from '../types';
 import { confetti, playSound, speak, speakParts } from '../../kit/feedback';
 import { recordFinish } from '../../kit/progress';
@@ -8,7 +8,7 @@ import { Stars } from '../../kit/ui/Stars';
 import { sample, shuffle } from '../../kit/random';
 import './reading.css';
 
-type Level = 1 | 2;
+type Level = 1 | 2 | 3;
 /** A sentence and the picture that shows it. Pictures within a level are all different. */
 type Line = [sentence: string, picture: string];
 
@@ -49,6 +49,22 @@ const LINES: Record<Level, Line[]> = {
     ['The whale is very big.', '🐋'],
     ['I brush my teeth.', '🪥'],
   ],
+  3: [
+    ['The dog is wet. He jumps in the bath.', '🐕🛁'],
+    ['It is my birthday. I have a big cake.', '🎂🎈'],
+    ['Look up at night. The stars are out.', '🌙⭐'],
+    ['The hen sits on her eggs. Soon a chick will hatch.', '🐔🥚'],
+    ['We put on our coats. It is snowing!', '🧥❄️'],
+    ['The bee goes from flower to flower. It makes honey.', '🐝🍯'],
+    ['Mum plants a seed. She gives it water.', '🌱💧'],
+    ['The fire engine is fast. It goes to the fire.', '🚒🔥'],
+    ['I am hungry. I eat a red apple.', '🍎😋'],
+    ['The rocket blasts off. It flies to space.', '🚀✨'],
+    ['The cat sees a mouse. The mouse runs away!', '🐱🐭'],
+    ['It is hot today. We go to the beach.', '☀️🏖️'],
+    ['The frog sits on a leaf. Then it jumps in the pond.', '🐸🪷'],
+    ['My kite is in the sky. The wind blows it up high.', '🪁💨'],
+  ],
 };
 const ROUND = 6;
 
@@ -85,6 +101,10 @@ export default function Reading(_: ActivityProps) {
         <button type="button" className="choose__btn" onClick={() => { playSound('pop'); speak('Longer sentences'); setLevel(2); }}>
           <span className="choose__big">🐝🌸</span>
           A bee sits on a flower.
+        </button>
+        <button type="button" className="choose__btn" onClick={() => { playSound('pop'); speak('Little stories'); setLevel(3); }}>
+          <span className="choose__big">🐔🥚</span>
+          Little stories
         </button>
       </div>
     </div>
@@ -145,20 +165,23 @@ function Game({ level, onBack }: { level: Level; onBack: () => void }) {
   };
 
   return (
-    <div className="quiz read">
+    <div className={`quiz read read--l${level}`}>
       {!finished ? (
         <>
           <div className="quiz__ask">
             <p className={`read__sentence ${right ? 'is-right' : ''}`} aria-label={q.line[0]}>
               {q.words.map((w, k) => (
-                <button
-                  key={`${i}-${k}`}
-                  type="button"
-                  className={`read__word ${reading === k ? 'is-reading' : ''}`}
-                  onClick={() => speakParts([bare(w)], (n) => setReading(n < 0 ? -1 : k))}
-                >
-                  {w}
-                </button>
+                <Fragment key={`${i}-${k}`}>
+                  <button
+                    type="button"
+                    className={`read__word ${reading === k ? 'is-reading' : ''}`}
+                    onClick={() => speakParts([bare(w)], (n) => setReading(n < 0 ? -1 : k))}
+                  >
+                    {w}
+                  </button>
+                  {/* Each sentence starts on a new line. */}
+                  {/[.!?]$/.test(w) && k < q.words.length - 1 && <span className="read__break" aria-hidden />}
+                </Fragment>
               ))}
             </p>
           </div>

@@ -28,3 +28,5 @@
 .read__word.is-reading { background: #FFE3A3; transform: translateY(-4px); }
 .read__pic { min-width: clamp(140px, 18vw, 210px); padding: 18px 16px; }
 .read__slow { font-size: 2rem; line-height: 1; }
+.read--l3 .read__word { font-size: clamp(2rem, 5.5vh, 3.2rem); min-height: 64px; }
+.read__break { flex-basis: 100%; height: 0; }

@@ -211,9 +211,23 @@ Parents tune *Picture type*, *Detail*, *Dots* and a *faint outline* per picture.
 - Code: `kit/ui/Stars.tsx`, the `.choose` and `.quiz` styles in `styles.css`,
   `speakParts` in `kit/feedback` (speak pieces in turn and highlight each).
 
+### Phase 6 — Patterns, stories and facts ✅
+- **Patterns**: "What comes next?" (easy AB/AAB/ABB, tricky ABC/AABB/ABAC/AABC with the
+  gap anywhere in the last repeat; the row is read aloud, lighting each thing) and
+  "Put in order" (egg to hen, a plant grows, morning to night, the Moon changes…).
+- **Make a Story**: six backgrounds drawn as SVG; add emoji stickers (people, places
+  and the sticker-book pages), drag them, make them bigger or smaller, turn them round,
+  take them away. Work in progress is kept; ⭐ saves a PNG to the gallery. Switching
+  background keeps the stickers.
+- **Did You Know?**: hear a fun fact with the name hidden and find the picture. Only
+  pictures with facts are used, so topics without facts are hidden.
+- **Facts** for the Space, Science, My body, Nature, Food, Animals and Vehicles packs
+  (Flashcards reads them too). **Read It** gains a third level of two-sentence stories.
+- Code: `TopicPicker` takes a `filter`; `src/apps/story/scenes.ts` for backgrounds.
+
 ### Ideas backlog
-Pattern/sequence puzzles · music/rhythm pad · story builder with stickers ·
-more sentences and facts packs.
+Music/rhythm pad · more facts (computers, home) · story builder: own photos as stickers ·
+a "read me a story" activity with page-turning picture books.
 
 ## 5. Delivery and installing on the Chromebook
 

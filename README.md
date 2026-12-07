@@ -27,6 +27,8 @@ built around pictures a parent chooses (planets, continents, science equipmentâ€
 - **Phase 5 (Solar System, Spot the Difference, Maths, Word Builder, Opposites, Read It):**
   done, plus sea animal, vegetable and vitamin packs with fun facts, new sorting games,
   redrawn planets, and a voice choice in the parent zone.
+- **Phase 6 (Patterns, Make a Story, Did You Know?):** done, plus fun facts for most
+  picture packs and a third Read It level.
 - Next: ideas backlog in the [plan](docs/PLAN.md#ideas-backlog).
 
 ## Develop

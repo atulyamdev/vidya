@@ -1,0 +1,116 @@
+.story-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); gap: 20px; justify-content: center; width: 100%; }
+.story-scene {
+  border: none;
+  border-radius: 24px;
+  background: #fff;
+  padding: 10px 10px 12px;
+  display: grid;
+  gap: 8px;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--line), 0 10px 22px rgb(0 0 0 / 0.07);
+}
+.story-scene img { width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; display: block; }
+.story-scene:active { transform: translateY(3px) scale(0.98); }
+
+.story {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr clamp(260px, 26vw, 340px);
+  gap: 16px;
+  padding: 92px 16px 16px;
+}
+.story__stage { min-width: 0; min-height: 0; display: grid; place-items: center; }
+.story__scene {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: min(100%, (100vh - 108px) * 4 / 3);
+  max-height: 100%;
+  border-radius: 24px;
+  background-size: cover;
+  box-shadow: 0 6px 0 var(--line);
+  overflow: hidden;
+  container-type: inline-size;
+  touch-action: none;
+  user-select: none;
+}
+.story__item {
+  position: absolute;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  padding: 0.04em;
+  border-radius: 0.15em;
+}
+.story__item.is-selected { outline: 4px dashed #fff; box-shadow: 0 0 0 7px rgb(0 0 0 / 0.25); }
+.story__hint {
+  position: absolute;
+  inset: auto 0 6% 0;
+  text-align: center;
+  font-size: clamp(1.2rem, 3cqw, 2rem);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.story__panel { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.story__tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.story__tool {
+  height: 64px;
+  border: none;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--line);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.story__tool-small { font-size: 1.2rem; }
+.story__tool:disabled { opacity: 0.35; cursor: default; }
+.story__tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; flex: none; }
+.story__tab {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.55);
+  font-size: 2rem;
+  cursor: pointer;
+}
+.story__tab[aria-selected='true'] { background: #fff; box-shadow: 0 0 0 4px var(--accent); }
+.story__tray {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--line);
+}
+.story__sticker {
+  height: 72px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  font-size: 2.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.story__sticker:active { background: #FFF3CF; transform: scale(0.94); }
+.story__actions { display: flex; gap: 10px; justify-content: space-between; flex: none; }
+.story__save:not(:disabled) { background: #FFD43B; }
+
+@media (orientation: portrait) {
+  .story { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding-top: 96px; }
+  .story__scene { width: 100%; }
+  .story-scenes { grid-template-columns: repeat(2, minmax(0, 260px)); }
+}

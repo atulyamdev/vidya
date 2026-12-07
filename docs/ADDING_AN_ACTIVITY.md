@@ -8,8 +8,8 @@
 5. **Reuse the kit** before writing new code: `kit/canvas`, `kit/library`, `kit/ui`,
    `kit/feedback`, `kit/storage`. If something is generally useful, put it in `kit/`.
    Handy pieces:
-   - `PicturePicker` (choose one picture) and `TopicPicker` (choose a whole group)
-     in `kit/library`
+   - `PicturePicker` (choose one picture) and `TopicPicker` (choose a whole group;
+     `filter` keeps only some pictures, e.g. ones with facts) in `kit/library`
    - `PaintStudio` in `kit/canvas` for anything you draw or colour on
    - `shuffle` / `sample` in `kit/random.ts`
    - `playSound` (`tap`, `pop`, `flip`, `oops`, `cheer`…), `speak`, `speakParts`

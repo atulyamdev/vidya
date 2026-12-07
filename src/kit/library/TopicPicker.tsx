@@ -1,4 +1,4 @@
-import { imageUrl, useLibrary, type LibraryGroup } from '.';
+import { imageUrl, useLibrary, type LibraryGroup, type LibraryImage } from '.';
 import { playSound, speak } from '../feedback';
 import './picker.css';
 
@@ -13,6 +13,7 @@ export function TopicPicker({
   onPick,
   minImages = 4,
   extra,
+  filter,
 }: {
   title: string;
   emoji: string;
@@ -20,9 +21,15 @@ export function TopicPicker({
   minImages?: number;
   /** Extra tiles (e.g. "Everything") shown after the groups. */
   extra?: LibraryGroup[];
+  /** Only use pictures that pass this test (e.g. ones with facts). */
+  filter?: (img: LibraryImage) => boolean;
 }) {
   const library = useLibrary();
-  const groups = library ? [...library, ...(extra ?? [])].filter((g) => g.images.length >= minImages) : undefined;
+  const groups = library
+    ? [...library, ...(extra ?? [])]
+        .map((g) => (filter ? { ...g, images: g.images.filter(filter) } : g))
+        .filter((g) => g.images.length >= minImages)
+    : undefined;
 
   return (
     <div className="picker">

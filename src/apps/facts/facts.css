@@ -1,0 +1,21 @@
+.facts__card {
+  max-width: min(100%, 900px);
+  min-height: 140px;
+  padding: 22px 30px;
+  border: none;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--line), 0 12px 28px rgb(0 0 0 / 0.07);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.facts__card.is-right { box-shadow: 0 0 0 8px #8AC926, 0 12px 28px rgb(0 0 0 / 0.07); }
+.facts__bulb { font-size: 3.4rem; flex: none; }
+.facts__text { font-size: clamp(1.6rem, 4.4vh, 2.6rem); font-weight: 800; line-height: 1.3; }
+.facts__pic { padding: 12px 12px 10px; }
+.facts__pic img { width: clamp(120px, 16vw, 190px); aspect-ratio: 1; object-fit: contain; pointer-events: none; }
