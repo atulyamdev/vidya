@@ -12,8 +12,11 @@
      in `kit/library`
    - `PaintStudio` in `kit/canvas` for anything you draw or colour on
    - `shuffle` / `sample` in `kit/random.ts`
-   - `playSound` (`tap`, `pop`, `flip`, `oops`, `cheer`…), `speak` and `confetti` in
-     `kit/feedback`
+   - `playSound` (`tap`, `pop`, `flip`, `oops`, `cheer`…), `speak`, `speakParts`
+     (read pieces in turn, highlighting each) and `confetti` in `kit/feedback`
+   - `Stars` in `kit/ui/Stars.tsx` for a round's score; the `.choose` (mode/level
+     buttons) and `.quiz` (question + choices) layouts in `styles.css`
+   - `facts` on library pictures (built-in packs) for things worth saying about them
    - the `done-bar` / `done-inline` classes for "Play again" at the end of a game
    - `recordFinish(activityId, { item, title })` from `kit/progress` when the child
      finishes something: it earns a sticker and shows on the parent Progress page

@@ -23,6 +23,7 @@ function packImage(pack: Pack, item: Pack['items'][number], dots?: Partial<DotSe
     title: item.title,
     tags: item.tags,
     packId: pack.id,
+    facts: item.facts,
     src: { kind: 'url', url: `${import.meta.env.BASE_URL}packs/${pack.id}/${item.file}` },
     dots,
   };

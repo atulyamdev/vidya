@@ -1,0 +1,68 @@
+.spot-size { height: 100%; display: grid; place-items: center; align-content: center; gap: 28px; padding: 24px; }
+.spot-size h1 { font-size: 2rem; }
+.spot-size__options { display: flex; gap: 24px; }
+.spot-size__btn {
+  width: 200px;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 30px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--line), 0 10px 24px rgb(0 0 0 / 0.07);
+}
+.spot-size__btn:active { transform: translateY(3px) scale(0.97); }
+.spot-size__eyes { font-size: 3rem; }
+.spot-size__n { font-size: 2.6rem; font-weight: 800; color: var(--ink); }
+
+.spot {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  gap: 12px 16px;
+  padding: 24px;
+  position: relative;
+}
+.spot__top { grid-column: 1; display: flex; justify-content: center; min-height: 72px; align-items: center; padding-left: 88px; }
+.spot__score { display: flex; gap: 6px; font-size: 2.4rem; color: #E8E0D2; background: #fff; padding: 2px 20px; border-radius: 999px; box-shadow: 0 3px 0 var(--line); }
+.spot__score .is-on { color: #FFC23D; }
+.spot__side { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 12px; padding-top: 80px; }
+.spot__pair { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; justify-items: center; container-type: size; min-height: 0; }
+.spot__pic {
+  position: relative;
+  width: min(100%, 100cqh);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--line), 0 12px 30px rgb(43 35 64 / 0.08);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.spot__host, .spot__canvas { width: 100%; height: 100%; display: block; }
+.spot__ring {
+  position: absolute;
+  width: 21%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 6px solid #8AC926;
+  pointer-events: none;
+  animation: spot-ring 0.35s ease;
+}
+.spot__ring.is-hint { border-color: #FFC23D; border-style: dashed; animation: spot-hint 0.8s ease-in-out infinite alternate; }
+@keyframes spot-ring { from { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
+@keyframes spot-hint { to { transform: translate(-50%, -50%) scale(1.15); } }
+.spot__miss { position: absolute; transform: translate(-50%, -50%); color: #FF595E; font-size: 2.2rem; font-weight: 900; pointer-events: none; animation: spot-miss 0.7s ease forwards; }
+@keyframes spot-miss { to { opacity: 0; transform: translate(-50%, -80%); } }
+
+@media (orientation: portrait) {
+  .spot { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+  .spot__pair { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .spot__pic { width: min(100%, 50cqh - 10px); }
+  .spot__side { grid-column: 1; grid-row: 3; flex-direction: row; justify-content: center; padding-top: 0; }
+}

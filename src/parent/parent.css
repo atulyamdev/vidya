@@ -167,3 +167,7 @@
 .timeline__thumb { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 14px; box-shadow: 0 0 0 2px #F1EDF7; }
 
 .restore-confirm { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: #FFF4E6; }
+
+.row--wrap { flex-wrap: wrap; }
+.voice-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.voice-pick select { max-width: 320px; }

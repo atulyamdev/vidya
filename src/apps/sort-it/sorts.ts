@@ -103,4 +103,34 @@ export const SORTS: SortDef[] = [
       { label: 'Vehicle', emoji: '🚗', items: ['vehicles:car', 'vehicles:bus', 'vehicles:boat', 'vehicles:train', 'vehicles:fire-truck', 'vehicles:motorbike'] },
     ],
   },
+  {
+    id: 'eaters',
+    title: 'Meat eater or plant eater?',
+    emoji: '🦈',
+    question: 'Does it eat meat, or plants?',
+    bins: [
+      { label: 'Meat eater', emoji: '🍖', items: ['animals:cat', 'animals:owl', 'sea:shark', 'sea:dolphin', 'sea:octopus', 'sea:seal', 'sea:starfish'] },
+      { label: 'Plant eater', emoji: '🌿', items: ['animals:rabbit', 'animals:elephant', 'animals:snail', 'animals:butterfly', 'sea:manatee'] },
+    ],
+  },
+  {
+    id: 'sea-land',
+    title: 'Sea or land?',
+    emoji: '🐠',
+    question: 'Does it live in the sea, or on land?',
+    bins: [
+      { label: 'Sea', emoji: '🌊', items: ['sea:whale', 'sea:dolphin', 'sea:shark', 'sea:octopus', 'sea:jellyfish', 'sea:seahorse', 'sea:clownfish', 'sea:starfish'] },
+      { label: 'Land', emoji: '🌳', items: ['animals:cat', 'animals:dog', 'animals:rabbit', 'animals:elephant', 'animals:snail', 'animals:owl'] },
+    ],
+  },
+  {
+    id: 'fruit-veg',
+    title: 'Fruit or vegetable?',
+    emoji: '🥦',
+    question: 'Is it a fruit, or a vegetable?',
+    bins: [
+      { label: 'Fruit', emoji: '🍓', items: ['food:apple', 'food:banana', 'food:strawberry', 'food:watermelon'] },
+      { label: 'Vegetable', emoji: '🥦', items: ['veg:broccoli', 'food:carrot', 'veg:potato', 'veg:peas', 'veg:onion', 'veg:cabbage'] },
+    ],
+  },
 ];

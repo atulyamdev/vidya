@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ActivityProps } from '../types';
 import { imageUrl, useLibrary, type LibraryGroup, type LibraryImage } from '../../kit/library';
 import { TopicPicker, everythingGroup } from '../../kit/library/TopicPicker';
-import { confetti, playSound, speak } from '../../kit/feedback';
+import { confetti, playSound, speak, speakParts } from '../../kit/feedback';
 import { recordFinish } from '../../kit/progress';
 import { BigButton, IconButton } from '../../kit/ui';
 import { ArrowLeftIcon, ArrowRightIcon, PicturesIcon, SpeakerIcon } from '../../kit/ui/icons';
@@ -56,9 +56,16 @@ function Look({ topic, onBack }: { topic: LibraryGroup; onBack: () => void }) {
   const card = deck[i];
   const swipe = useRef<{ x: number; id: number } | null>(null);
 
+  const [reading, setReading] = useState(-1);
+  const facts = card.facts ?? [];
+  // Piece 0 is the name; piece n is fact n-1.
+  const readAll = () => speakParts([card.title, ...facts], setReading);
+
   useEffect(() => {
-    const t = setTimeout(() => speak(card.title), 250);
+    setReading(-1);
+    const t = setTimeout(readAll, 250);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [card]);
 
   const go = (d: number) => {
@@ -82,10 +89,24 @@ function Look({ topic, onBack }: { topic: LibraryGroup; onBack: () => void }) {
         <IconButton label="Previous picture" className="fc-look__arrow" onClick={() => go(-1)}>
           <ArrowLeftIcon />
         </IconButton>
-        <button key={card.id} type="button" className="fc-card" onClick={() => speak(card.title)} aria-label={`${card.title}. Tap to hear it again`}>
-          <img src={imageUrl(card)} alt="" draggable={false} />
-          <span className="fc-card__name">{card.title}</span>
-        </button>
+        <div className={`fc-look__main${facts.length ? ' has-facts' : ''}`}>
+          <button key={card.id} type="button" className={`fc-card${reading === 0 ? ' is-reading' : ''}`} onClick={readAll} aria-label={`${card.title}. Tap to hear it again`}>
+            <img src={imageUrl(card)} alt="" draggable={false} />
+            <span className="fc-card__name">{card.title}</span>
+          </button>
+          {facts.length > 0 && (
+            <ul className="fc-facts" aria-label="Fun facts">
+              {facts.map((f, n) => (
+                <li key={`${card.id}-${n}`}>
+                  <button type="button" className={`fc-fact${reading === n + 1 ? ' is-reading' : ''}`} onClick={() => speakParts([f], (k) => setReading(k < 0 ? -1 : n + 1))}>
+                    <span className="fc-fact__icon" aria-hidden>💡</span>
+                    {f}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <IconButton label="Next picture" className="fc-look__arrow" onClick={() => go(1)}>
           <ArrowRightIcon />
         </IconButton>

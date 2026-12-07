@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="150" r="118"/>
+<circle cx="200" cy="150" r="100" stroke-width="4"/>
+<text x="200" y="208" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="170" stroke-width="6">B</text>
+<g transform="translate(200 335)"><ellipse cx="0" cy="0" rx="40" ry="50"/><path d="M-14 -20 q6 -14 18 -16"/></g>
+</svg>

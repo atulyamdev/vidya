@@ -24,6 +24,9 @@ built around pictures a parent chooses (planets, continents, science equipmentâ€
   shows the version number.
 - **Phase 4 (stickers, progress, backup):** done: stickers for finishing things, a sticker
   book, a parent Progress page, and backup/restore to one file (e.g. on Google Drive).
+- **Phase 5 (Solar System, Spot the Difference, Maths, Word Builder, Opposites, Read It):**
+  done, plus sea animal, vegetable and vitamin packs with fun facts, new sorting games,
+  redrawn planets, and a voice choice in the parent zone.
 - Next: ideas backlog in the [plan](docs/PLAN.md#ideas-backlog).
 
 ## Develop

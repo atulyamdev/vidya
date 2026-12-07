@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { currentSettings } from '../storage';
 
 /**
@@ -66,14 +67,97 @@ export function playSound(name: SoundName) {
   }
 }
 
+/* ---------- Read-aloud ---------- */
+
+let voices: SpeechSynthesisVoice[] = [];
+const voiceListeners = new Set<() => void>();
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  const load = () => {
+    voices = speechSynthesis.getVoices();
+    voiceListeners.forEach((fn) => fn());
+  };
+  load();
+  speechSynthesis.addEventListener('voiceschanged', load);
+}
+
+/** Joke and character voices some systems ship; never pick these automatically. */
+const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|eddy|flo|reed|sandy|shelley)\b/i;
+
+function score(v: SpeechSynthesisVoice): number {
+  let s = 0;
+  if (/natural|neural|enhanced|premium|siri/i.test(v.name)) s += 50;
+  if (v.localService) s += 25; // works offline and sends nothing anywhere
+  const want = (navigator.language || 'en-GB').toLowerCase();
+  if (v.lang.toLowerCase() === want) s += 15;
+  else if (/^en-(gb|in|us|au|ie|nz|za)/i.test(v.lang)) s += 8;
+  if (v.default) s += 3;
+  return s;
+}
+
+/** English voices this device offers, best first (novelty voices left out). */
+export function englishVoices(): SpeechSynthesisVoice[] {
+  return voices
+    .filter((v) => /^en([-_]|$)/i.test(v.lang) && !NOVELTY.test(v.name))
+    .sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+}
+
+/** React hook: the voice list, updated when the browser finishes loading it. */
+export function useVoices(): SpeechSynthesisVoice[] {
+  const [list, setList] = useState(englishVoices);
+  useEffect(() => {
+    const fn = () => setList(englishVoices());
+    voiceListeners.add(fn);
+    fn();
+    return () => void voiceListeners.delete(fn);
+  }, []);
+  return list;
+}
+
+/** The parent's chosen voice, or the best on-device one. */
+function pickVoice(): SpeechSynthesisVoice | undefined {
+  const chosen = currentSettings().voice;
+  const list = englishVoices();
+  return (chosen && list.find((v) => v.voiceURI === chosen)) || list.find((v) => v.localService) || list[0];
+}
+
 /** Read a word or phrase aloud (for children who can't read yet). */
-export function speak(text: string) {
+function utterance(text: string): SpeechSynthesisUtterance {
+  const u = new SpeechSynthesisUtterance(text);
+  const voice = pickVoice();
+  if (voice) {
+    u.voice = voice;
+    u.lang = voice.lang;
+  }
+  u.rate = currentSettings().speechRate ?? 0.95;
+  u.pitch = 1.05;
+  return u;
+}
+
+export function speak(text: string, opts: { force?: boolean } = {}) {
+  if ((!currentSettings().soundOn && !opts.force) || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance(text));
+}
+
+/**
+ * Speak several pieces one after another. `onPart(i)` is called as piece i starts and
+ * `onPart(-1)` when all are done or cut off, so the screen can highlight what is being read.
+ */
+let speechRun = 0;
+
+export function speakParts(parts: string[], onPart?: (i: number) => void) {
   if (!currentSettings().soundOn || !('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.rate = 0.9;
-  u.pitch = 1.1;
-  speechSynthesis.speak(u);
+  // Chrome reports the cancelled utterances late; ignore anything from an older run.
+  const run = ++speechRun;
+  const report = (i: number) => run === speechRun && onPart?.(i);
+  parts.forEach((text, i) => {
+    const u = utterance(text);
+    u.onstart = () => report(i);
+    u.onerror = () => report(-1);
+    if (i === parts.length - 1) u.onend = () => report(-1);
+    speechSynthesis.speak(u);
+  });
 }
 
 const CONFETTI_COLORS = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93', '#FF8A3D'];

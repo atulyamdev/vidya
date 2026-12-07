@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect x="24" y="40" width="152" height="120" rx="24" fill="#fff"/>
+  <text x="100" y="122" font-size="56" font-family="system-ui, sans-serif" font-weight="800" text-anchor="middle" fill="#5C7CFA">1+2</text>
+</svg>

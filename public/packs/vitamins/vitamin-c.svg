@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="150" r="118"/>
+<circle cx="200" cy="150" r="100" stroke-width="4"/>
+<text x="200" y="208" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="170" stroke-width="6">C</text>
+<g transform="translate(200 335)"><circle cx="0" cy="5" r="48"/><path d="M0 -43 q-4 -14 6 -20"/><path d="M6 -55 q22 -8 30 8 q-18 8 -30 -8"/><circle cx="-14" cy="0" r="3"/><circle cx="12" cy="18" r="3"/></g>
+</svg>

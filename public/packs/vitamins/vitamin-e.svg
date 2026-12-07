@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="150" r="118"/>
+<circle cx="200" cy="150" r="100" stroke-width="4"/>
+<text x="200" y="208" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="170" stroke-width="6">E</text>
+<g transform="translate(200 335)"><path d="M0 -50 Q40 -30 34 15 Q26 52 0 55 Q-26 52 -34 15 Q-40 -30 0 -50 Z"/><path d="M0 -40 Q10 0 0 45"/></g>
+</svg>

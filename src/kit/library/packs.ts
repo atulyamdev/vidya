@@ -149,7 +149,14 @@ export const PACKS: Pack[] = [
       { id: 'banana', title: 'Banana', file: 'banana.svg', tags: ['food'] },
       { id: 'strawberry', title: 'Strawberry', file: 'strawberry.svg', tags: ['food'] },
       { id: 'watermelon', title: 'Watermelon', file: 'watermelon.svg', tags: ['food'] },
-      { id: 'carrot', title: 'Carrot', file: 'carrot.svg', tags: ['food'] },
+      {
+        id: 'carrot', title: 'Carrot', file: 'carrot.svg', tags: ['food'],
+        facts: [
+          "A carrot is a root that grows under the ground.",
+          "Carrots have vitamin A, which helps your eyes.",
+          "The very first carrots were purple!",
+        ],
+      },
       { id: 'pizza', title: 'Pizza', file: 'pizza.svg', tags: ['food'] },
       { id: 'cupcake', title: 'Cupcake', file: 'cupcake.svg', tags: ['food'] },
       { id: 'ice-cream', title: 'Ice cream', file: 'ice-cream.svg', tags: ['food'] },
@@ -170,6 +177,259 @@ export const PACKS: Pack[] = [
       { id: 'snail', title: 'Snail', file: 'snail.svg', tags: ['animals'] },
       { id: 'turtle', title: 'Turtle', file: 'turtle.svg', tags: ['animals'] },
       { id: 'elephant', title: 'Elephant', file: 'elephant.svg', tags: ['animals'] },
+    ],
+  },
+  {
+    id: 'sea',
+    title: 'Sea animals',
+    emoji: '🐠',
+    items: [
+      {
+        id: 'whale', title: 'Whale', file: 'whale.svg', tags: ['sea'],
+        facts: [
+          "Blue whales are the biggest animals that have ever lived.",
+          "Whales breathe air through a blowhole on top of their head.",
+          "Some whales sing long songs to each other.",
+        ],
+      },
+      {
+        id: 'dolphin', title: 'Dolphin', file: 'dolphin.svg', tags: ['sea'],
+        facts: [
+          "Dolphins are very clever and love to play.",
+          "They talk with clicks and whistles.",
+          "A dolphin sleeps with half of its brain at a time.",
+        ],
+      },
+      {
+        id: 'shark', title: 'Shark', file: 'shark.svg', tags: ['sea'],
+        facts: [
+          "Sharks lived on Earth before the dinosaurs.",
+          "A shark grows new teeth all its life, thousands of them!",
+          "A shark has no bones. Its skeleton is bendy, like your ears.",
+        ],
+      },
+      {
+        id: 'octopus', title: 'Octopus', file: 'octopus.svg', tags: ['sea'],
+        facts: [
+          "An octopus has eight arms.",
+          "It has three hearts and blue blood.",
+          "An octopus can change colour to hide.",
+        ],
+      },
+      {
+        id: 'jellyfish', title: 'Jellyfish', file: 'jellyfish.svg', tags: ['sea'],
+        facts: [
+          "A jellyfish has no brain, no heart and no bones.",
+          "It is almost all water.",
+          "Some jellyfish glow in the dark.",
+        ],
+      },
+      {
+        id: 'crab', title: 'Crab', file: 'crab.svg', tags: ['sea'],
+        facts: [
+          "Crabs walk sideways.",
+          "A crab has ten legs. The front two are claws.",
+          "When a crab grows, it climbs out of its old shell and grows a new one.",
+        ],
+      },
+      {
+        id: 'starfish', title: 'Starfish', file: 'starfish.svg', tags: ['sea'],
+        facts: [
+          "A starfish is not a fish. Its real name is sea star.",
+          "If a sea star loses an arm, it can grow a new one.",
+          "It has a tiny eye at the end of each arm.",
+        ],
+      },
+      {
+        id: 'seahorse', title: 'Seahorse', file: 'seahorse.svg', tags: ['sea'],
+        facts: [
+          "A seahorse swims standing up.",
+          "Seahorse dads carry the babies in a pouch.",
+          "It holds on to seaweed with its curly tail.",
+        ],
+      },
+      {
+        id: 'sea-turtle', title: 'Sea turtle', file: 'sea-turtle.svg', tags: ['sea'],
+        facts: [
+          "Sea turtles have lived in the sea for millions of years.",
+          "Mother turtles lay their eggs in the sand on the beach.",
+          "A resting sea turtle can hold its breath for hours.",
+        ],
+      },
+      {
+        id: 'seal', title: 'Seal', file: 'seal.svg', tags: ['sea'],
+        facts: [
+          "A seal has a thick layer of fat called blubber to keep warm.",
+          "Seals can sleep in the water.",
+          "A baby seal is called a pup.",
+        ],
+      },
+      {
+        id: 'clownfish', title: 'Clownfish', file: 'clownfish.svg', tags: ['sea'],
+        facts: [
+          "Clownfish live in sea plants called anemones that sting other fish.",
+          "They are orange with white stripes.",
+          "Clownfish are all born boys. Some grow up to be girls!",
+        ],
+      },
+      {
+        id: 'manatee', title: 'Manatee', file: 'manatee.svg', tags: ['sea'],
+        facts: [
+          "Manatees are also called sea cows.",
+          "They are gentle and eat only plants.",
+          "Their closest cousins are elephants.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 'veg',
+    title: 'Vegetables',
+    emoji: '🥦',
+    items: [
+      {
+        id: 'broccoli', title: 'Broccoli', file: 'broccoli.svg', tags: ['vegetables'],
+        facts: [
+          "Broccoli looks like a little tree.",
+          "The bumpy top is lots of tiny flowers that have not opened yet.",
+          "Broccoli has lots of vitamin C.",
+        ],
+      },
+      {
+        id: 'tomato', title: 'Tomato', file: 'tomato.svg', tags: ['vegetables'],
+        facts: [
+          "A tomato is really a fruit, because it has seeds inside.",
+          "Ketchup is made from tomatoes.",
+          "Tomatoes can be red, yellow, orange, green or even purple.",
+        ],
+      },
+      {
+        id: 'potato', title: 'Potato', file: 'potato.svg', tags: ['vegetables'],
+        facts: [
+          "Potatoes grow under the ground.",
+          "We make chips and mashed potato from them.",
+          "The potato was the first vegetable grown in space.",
+        ],
+      },
+      {
+        id: 'peas', title: 'Peas', file: 'peas.svg', tags: ['vegetables'],
+        facts: [
+          "Peas grow inside a pod.",
+          "One pod can hold five to ten peas.",
+          "Each pea is a seed that could grow a new plant.",
+        ],
+      },
+      {
+        id: 'corn', title: 'Corn', file: 'corn.svg', tags: ['vegetables'],
+        facts: [
+          "One corn cob has hundreds of kernels.",
+          "Popcorn is made from corn that pops when it gets hot.",
+          "Corn plants can grow taller than a grown-up.",
+        ],
+      },
+      {
+        id: 'pumpkin', title: 'Pumpkin', file: 'pumpkin.svg', tags: ['vegetables'],
+        facts: [
+          "Pumpkins grow on long, curly vines.",
+          "The biggest pumpkins weigh as much as a small car.",
+          "A pumpkin is a fruit too, because it has seeds inside.",
+        ],
+      },
+      {
+        id: 'cucumber', title: 'Cucumber', file: 'cucumber.svg', tags: ['vegetables'],
+        facts: [
+          "A cucumber is almost all water.",
+          "Pickles are cucumbers kept in salty or sour water.",
+          "Cucumbers grow on climbing vines.",
+        ],
+      },
+      {
+        id: 'onion', title: 'Onion', file: 'onion.svg', tags: ['vegetables'],
+        facts: [
+          "Cutting an onion can make your eyes water.",
+          "An onion is made of many layers.",
+          "Each layer is a kind of leaf.",
+        ],
+      },
+      {
+        id: 'aubergine', title: 'Aubergine', file: 'aubergine.svg', tags: ['vegetables'],
+        facts: [
+          "An aubergine is also called eggplant or brinjal.",
+          "Some aubergines are white, like an egg.",
+          "It is in the same family as tomatoes and potatoes.",
+        ],
+      },
+      {
+        id: 'cabbage', title: 'Cabbage', file: 'cabbage.svg', tags: ['vegetables'],
+        facts: [
+          "A cabbage is a tight ball of leaves.",
+          "Cabbages can be green, white or purple.",
+          "Sauerkraut is made from cabbage.",
+        ],
+      },
+      {
+        id: 'mushroom', title: 'Mushroom', file: 'mushroom.svg', tags: ['vegetables'],
+        facts: [
+          "A mushroom is not a plant. It is a fungus.",
+          "Mushrooms grow from tiny specks called spores.",
+          "Never eat a mushroom you find outside. Some are poisonous.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 'vitamins',
+    title: 'Vitamins',
+    emoji: '💊',
+    items: [
+      {
+        id: 'vitamin-a', title: 'Vitamin A', file: 'vitamin-a.svg', tags: ['vitamins'],
+        facts: [
+          "Vitamin A helps your eyes see in the dark.",
+          "It keeps your skin healthy.",
+          "It is in carrots, sweet potatoes, mangoes and spinach.",
+        ],
+      },
+      {
+        id: 'vitamin-b', title: 'Vitamin B', file: 'vitamin-b.svg', tags: ['vitamins'],
+        facts: [
+          "B vitamins help your body get energy from food.",
+          "There are lots of B vitamins, like a family.",
+          "They are in eggs, milk, beans and bread.",
+        ],
+      },
+      {
+        id: 'vitamin-c', title: 'Vitamin C', file: 'vitamin-c.svg', tags: ['vitamins'],
+        facts: [
+          "Vitamin C helps cuts and scrapes get better.",
+          "It helps your body fight germs.",
+          "It is in oranges, strawberries, guavas and peppers.",
+        ],
+      },
+      {
+        id: 'vitamin-d', title: 'Vitamin D', file: 'vitamin-d.svg', tags: ['vitamins'],
+        facts: [
+          "Vitamin D makes your bones and teeth strong.",
+          "Your skin makes vitamin D when you play in the sunshine.",
+          "It is also in eggs, fish and milk.",
+        ],
+      },
+      {
+        id: 'vitamin-e', title: 'Vitamin E', file: 'vitamin-e.svg', tags: ['vitamins'],
+        facts: [
+          "Vitamin E keeps the tiny parts of your body safe.",
+          "It helps your skin stay healthy.",
+          "It is in nuts, seeds and green leaves.",
+        ],
+      },
+      {
+        id: 'vitamin-k', title: 'Vitamin K', file: 'vitamin-k.svg', tags: ['vitamins'],
+        facts: [
+          "Vitamin K helps a cut stop bleeding.",
+          "It helps make your bones strong.",
+          "It is in spinach, broccoli and other green vegetables.",
+        ],
+      },
     ],
   },
 ];

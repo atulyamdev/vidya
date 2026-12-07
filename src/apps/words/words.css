@@ -1,0 +1,56 @@
+.words {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+  padding: 24px 24px 24px 112px;
+  position: relative;
+}
+.words__side { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 12px; padding-top: 80px; }
+.words__play { grid-column: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 18px; justify-items: center; min-height: 0; animation: words-in 0.3s ease; }
+@keyframes words-in { from { opacity: 0; transform: translateY(14px); } }
+.words__pic { height: 100%; max-height: 300px; aspect-ratio: 1; border: none; background: #fff; border-radius: 30px; padding: 16px; box-shadow: 0 6px 0 var(--line); cursor: pointer; min-height: 0; }
+.words__pic img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.words__slots { display: flex; gap: 10px; }
+.words__slot {
+  width: clamp(60px, 7vw, 84px);
+  height: clamp(72px, 8.5vw, 96px);
+  border-radius: 18px;
+  border-bottom: 6px solid #D9CBB3;
+  background: rgb(255 255 255 / 0.6);
+  display: grid;
+  place-items: center;
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+.words__slot.is-filled { background: #fff; border-bottom-color: #7B61FF; animation: lbl-pop 0.25s ease; }
+.words__slot.is-gap { border: 4px dashed var(--accent); border-bottom-width: 6px; }
+.words__slots.is-solved .words__slot { border-bottom-color: #8AC926; background: #F1FBE4; }
+.words__tiles { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.words__tile {
+  width: clamp(72px, 8vw, 96px);
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 22px;
+  background: #7B61FF;
+  color: #fff;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #5B43D6;
+}
+.words__tile:active { transform: translateY(3px); }
+.words__tile.is-used { visibility: hidden; }
+.words__tile.is-shaking { animation: fc-shake 0.4s ease; background: #FF8787; box-shadow: 0 6px 0 #E35D5D; }
+.words .round-stars { grid-column: 1; }
+@keyframes lbl-pop { 50% { transform: scale(1.15); } }
+@keyframes fc-shake {
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+@media (orientation: portrait) {
+  .words { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; padding: 100px 24px 24px; }
+  .words__side { grid-column: 1; grid-row: 3; flex-direction: row; justify-content: center; padding-top: 0; }
+}

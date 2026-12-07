@@ -24,6 +24,8 @@ export interface LibraryImage {
   sourceUrl?: string;
   createdAt?: number;
   dots?: Partial<DotSettings>;
+  /** Short child-friendly facts, read aloud in Flashcards. */
+  facts?: string[];
 }
 
 export interface PackItem {
@@ -31,6 +33,7 @@ export interface PackItem {
   title: string;
   file: string;
   tags: string[];
+  facts?: string[];
 }
 
 export interface Pack {

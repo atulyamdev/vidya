@@ -188,10 +188,32 @@ Parents tune *Picture type*, *Detail*, *Dots* and a *faint outline* per picture.
 - Code: `src/kit/progress/` (`recordFinish`, `usePlayTime`, stickers),
   `src/kit/backup.ts`, `src/parent/ProgressPage.tsx`, `src/parent/BackupPage.tsx`.
 
+### Phase 5 — Explore, count and read ✅
+- **Solar System**: the Sun and 8 planets orbit (pausable); tap one for a card with its
+  picture, place from the Sun, 3 spoken facts, moons and its size next to Earth.
+- **Spot the Difference**: built from any library picture; 3 or 5 differences (a missing
+  part, an extra shape, a colour change, a shape gone), a 💡 hint, stars.
+- **Maths**: adding and taking away up to 5 or 10 with pictures; a wrong answer counts
+  the pictures out loud together.
+- **Word Builder**: spell a picture's name from letter tiles, or fill the missing letter
+  (library pictures with 3–6 letter names).
+- **Opposites**: a word and picture; find its opposite from three.
+- **Read It**: short sentences in two levels; tap a word to hear it, 👆 reads it along
+  word by word, then pick the matching picture.
+- **New packs with fun facts**: Sea animals (12), Vegetables (11), Vitamins (A, B, C, D,
+  E, K: what each does and where it comes from). Pack items can carry `facts`;
+  Flashcards "Look & listen" shows and reads them. New Sort It sets: meat eater or
+  plant eater, sea or land, fruit or vegetable. Planet pictures redrawn so Mercury,
+  Moon, Jupiter and Neptune no longer look alike.
+- **Voice**: the parent zone picks the voice and speed; by default the best on-device
+  English voice, skipping joke and old robotic voices. Online voices are marked, since
+  they need internet and send the words to the voice service.
+- Code: `kit/ui/Stars.tsx`, the `.choose` and `.quiz` styles in `styles.css`,
+  `speakParts` in `kit/feedback` (speak pieces in turn and highlight each).
+
 ### Ideas backlog
-Solar-system explorer (tap planets, scale and order) · pattern/sequence puzzles ·
-counting and simple maths · music/rhythm pad · story builder with stickers ·
-spot-the-difference generated from library images.
+Pattern/sequence puzzles · music/rhythm pad · story builder with stickers ·
+more sentences and facts packs.
 
 ## 5. Delivery and installing on the Chromebook
 

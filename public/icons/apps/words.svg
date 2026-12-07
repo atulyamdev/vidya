@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect x="16" y="66" width="52" height="64" rx="10" fill="#fff"/><text x="42" y="114" font-size="42" font-family="system-ui, sans-serif" font-weight="800" text-anchor="middle" fill="#2B2340">C</text>
+  <rect x="74" y="66" width="52" height="64" rx="10" fill="#fff"/><text x="100" y="114" font-size="42" font-family="system-ui, sans-serif" font-weight="800" text-anchor="middle" fill="#2B2340">A</text>
+  <rect x="132" y="66" width="52" height="64" rx="10" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 7"/><text x="158" y="114" font-size="42" font-family="system-ui, sans-serif" font-weight="800" text-anchor="middle" fill="#fff">T</text>
+</svg>

@@ -15,6 +15,10 @@ export interface Settings {
   hiddenActivities: string[];
   /** Show a Print button in the drawing activities (the print dialog still asks first). */
   kidPrint: boolean;
+  /** voiceURI of the read-aloud voice; absent = the best on-device voice. */
+  voice?: string;
+  /** Read-aloud speed (1 = normal). */
+  speechRate?: number;
   /** When the parent last saved a backup file. */
   lastBackupAt?: number;
 }

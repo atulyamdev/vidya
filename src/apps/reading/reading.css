@@ -1,0 +1,30 @@
+.read__sentence {
+  margin: 0;
+  max-width: min(100%, 900px);
+  padding: 20px 28px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--line), 0 12px 28px rgb(0 0 0 / 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+}
+.read__sentence.is-right { box-shadow: 0 0 0 8px #8AC926, 0 12px 28px rgb(0 0 0 / 0.07); }
+.read__word {
+  min-height: 72px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(2.4rem, 7vh, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.read__word.is-reading { background: #FFE3A3; transform: translateY(-4px); }
+.read__pic { min-width: clamp(140px, 18vw, 210px); padding: 18px 16px; }
+.read__slow { font-size: 2rem; line-height: 1; }

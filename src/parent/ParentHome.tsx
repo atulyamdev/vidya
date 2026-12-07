@@ -5,6 +5,7 @@ import { useLibrary } from '../kit/library';
 import { BigButton, Toggle } from '../kit/ui';
 import { navigate } from '../shell/router';
 import { useInstallPrompt } from '../shell/updates';
+import { speak, useVoices } from '../kit/feedback';
 
 export interface UpdateState {
   offlineReady: boolean;
@@ -115,6 +116,7 @@ export function ParentHome({ onChangePin, updates }: { onChangePin: () => void; 
               </div>
               <Toggle label="Sounds" checked={settings.soundOn} onChange={(v) => updateSettings({ soundOn: v })} />
             </div>
+            <VoiceSetting />
             <div className="row">
               <div className="row__text">
                 <strong>Print button for kids</strong>
@@ -180,5 +182,72 @@ export function ParentHome({ onChangePin, updates }: { onChangePin: () => void; 
             </div>
           </section>
         </div>
+  );
+}
+
+const SPEEDS: [string, number][] = [
+  ['Slow', 0.8],
+  ['Normal', 0.95],
+  ['Quick', 1.1],
+];
+
+/** Pick the read-aloud voice and speed; on-device voices first. */
+function VoiceSetting() {
+  const settings = useSettings();
+  const voices = useVoices();
+  if (!settings) return null;
+  const current = voices.find((v) => v.voiceURI === settings.voice) ?? voices.find((v) => v.localService) ?? voices[0];
+  const rate = settings.speechRate ?? 0.95;
+  const test = () => setTimeout(() => speak('Hello! Shall we trace the letter A? A is for apple.', { force: true }), 50);
+  return (
+    <div className="row row--wrap">
+      <div className="row__text">
+        <strong>Voice</strong>
+        <span>
+          {voices.length === 0
+            ? 'No voices found on this device.'
+            : current && !current.localService
+              ? 'Online voice: needs internet, and sends the words to the voice service.'
+              : 'Reads words and questions aloud. On-device voices work offline.'}
+        </span>
+      </div>
+      {voices.length > 0 && (
+        <div className="voice-pick">
+          <select
+            className="field field--small"
+            aria-label="Voice"
+            value={current?.voiceURI ?? ''}
+            onChange={async (e) => {
+              await updateSettings({ voice: e.target.value });
+              test();
+            }}
+          >
+            {voices.map((v) => (
+              <option key={v.voiceURI} value={v.voiceURI}>
+                {v.name} ({v.lang}){v.localService ? '' : ' · online'}
+              </option>
+            ))}
+          </select>
+          <div className="segmented segmented--small" role="tablist" aria-label="Speed">
+            {SPEEDS.map(([label, r]) => (
+              <button
+                key={label}
+                type="button"
+                aria-selected={Math.abs(rate - r) < 0.01}
+                onClick={async () => {
+                  await updateSettings({ speechRate: r });
+                  test();
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <BigButton variant="secondary" onClick={test}>
+            Test
+          </BigButton>
+        </div>
+      )}
+    </div>
   );
 }
