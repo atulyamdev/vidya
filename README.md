@@ -12,4 +12,40 @@ built around pictures a parent chooses (planets, continents, science equipment�
 
 ## Status
 
-Planning. Next: Phase 0 (scaffold, launcher, install), then Phase 1 (Dot & Draw).
+Phase 0 (foundation) is built: launcher, parent zone behind a PIN, offline support and
+automatic deploys. Next: Phase 1, Dot & Draw.
+
+## Develop
+
+Needs Node 22 (`nvm use` picks it up from `.nvmrc`).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173/vidya/ — live reload, no offline cache
+npm run build      # production build into dist/
+npm run preview    # serve dist/ at http://localhost:4173/vidya/ (offline cache active)
+npm run icons      # regenerate PNG app icons from public/logo.svg
+```
+
+Parent zone: on the home screen, **press and hold the lock button for 2 seconds**, then
+enter the PIN (created on first use; "Forgot PIN?" resets it with a sum).
+
+## Deploy
+
+Every push to `main` builds and publishes to `https://atulyamdev.github.io/vidya/` via
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+
+One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub
+Actions**. (Free GitHub accounts need the repo to be public for Pages.)
+
+## Install on the Chromebook
+
+1. Open `https://atulyamdev.github.io/vidya/` in Chrome.
+2. Click the **Install** icon at the right of the address bar (or ⋮ → Cast, save, and
+   share → Install page as app), then pin Vidya to the shelf.
+3. Supervised (Family Link) account: allow the site in Family Link first, then install
+   while signed in as the child.
+4. In the parent zone, tap **Protect** under "Keep drawings safe".
+
+New versions download in the background; apply them from the parent zone
+(**Update now**) so the app never reloads while your child is playing.

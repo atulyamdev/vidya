@@ -1,0 +1,99 @@
+.kit-btn {
+  min-height: var(--touch);
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.kit-btn:active { transform: scale(0.96); }
+.kit-btn--primary { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-dark); }
+.kit-btn--secondary { background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.kit-btn--ghost { background: transparent; color: var(--ink-soft); }
+.kit-btn:disabled { opacity: 0.5; cursor: default; }
+
+.kit-icon-btn {
+  position: relative;
+  width: var(--touch);
+  height: var(--touch);
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--line), 0 6px 16px rgb(0 0 0 / 0.08);
+  transition: transform 0.08s ease;
+}
+.kit-icon-btn:active { transform: scale(0.94); }
+.kit-icon-btn svg { width: 60%; height: 60%; }
+
+.kit-hold .kit-hold__ring {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.kit-hold__ring circle { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+
+.kit-toggle {
+  width: 84px;
+  height: 48px;
+  padding: 4px;
+  border: none;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex: none;
+}
+.kit-toggle.is-on { background: var(--ok); }
+.kit-toggle__knob {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+.kit-toggle.is-on .kit-toggle__knob { transform: translateX(36px); }
+
+.kit-pin { display: grid; gap: 28px; justify-items: center; }
+.kit-pin__dots { display: flex; gap: 18px; }
+.kit-pin__dots span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--ink-soft);
+  transition: background 0.1s ease;
+}
+.kit-pin__dots span.is-filled { background: var(--ink); border-color: var(--ink); }
+.kit-pin__dots.is-error { animation: kit-shake 0.4s ease; }
+.kit-pin__dots.is-error span { border-color: var(--bad); }
+.kit-pin__keys { display: grid; grid-template-columns: repeat(3, var(--touch-lg)); gap: 14px; }
+.kit-pin__keys button {
+  width: var(--touch-lg);
+  height: var(--touch-lg);
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--line);
+}
+.kit-pin__keys button:active { transform: scale(0.94); }
+
+@keyframes kit-shake {
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
