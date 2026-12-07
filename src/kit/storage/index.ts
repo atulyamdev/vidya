@@ -1,4 +1,4 @@
-import { createStore, get, set } from 'idb-keyval';
+import { createStore, del, get, set, values } from 'idb-keyval';
 import { useEffect, useState } from 'react';
 
 /**
@@ -24,6 +24,11 @@ const listeners = new Set<(s: Settings) => void>();
 export async function loadSettings(): Promise<Settings> {
   if (!cache) cache = { ...DEFAULT_SETTINGS, ...((await get<Partial<Settings>>(SETTINGS_KEY, kv)) ?? {}) };
   return cache;
+}
+
+/** Settings without waiting (defaults until the first load finishes). */
+export function currentSettings(): Settings {
+  return cache ?? DEFAULT_SETTINGS;
 }
 
 export async function updateSettings(patch: Partial<Settings>): Promise<Settings> {
@@ -55,10 +60,56 @@ export function activityStore(activityId: string) {
   return {
     get: <T>(key: string) => get<T>(prefix + key, kv),
     set: <T>(key: string, value: T) => set(prefix + key, value, kv),
+    del: (key: string) => del(prefix + key, kv),
   };
 }
 
 /** Ask the browser not to evict our data when the disk gets full. */
 export async function requestPersistentStorage(): Promise<boolean> {
   return (await navigator.storage?.persist?.()) ?? false;
+}
+
+/* ---------- Artwork gallery ---------- */
+
+const art = createStore('vidya-art', 'artworks');
+
+export interface Artwork {
+  id: string;
+  activityId: string;
+  /** Library picture it was drawn from. */
+  imageId?: string;
+  title: string;
+  createdAt: number;
+  png: Blob;
+}
+
+const artListeners = new Set<() => void>();
+
+export async function saveArtwork(a: Omit<Artwork, 'id' | 'createdAt'>): Promise<Artwork> {
+  const full: Artwork = { ...a, id: crypto.randomUUID(), createdAt: Date.now() };
+  await set(full.id, full, art);
+  artListeners.forEach((fn) => fn());
+  return full;
+}
+
+export async function deleteArtwork(id: string) {
+  await del(id, art);
+  artListeners.forEach((fn) => fn());
+}
+
+/** React hook: all saved artwork, newest first. */
+export function useArtworks(): Artwork[] | undefined {
+  const [list, setList] = useState<Artwork[]>();
+  useEffect(() => {
+    let alive = true;
+    const refresh = () =>
+      values<Artwork>(art).then((all) => alive && setList(all.sort((a, b) => b.createdAt - a.createdAt)));
+    refresh();
+    artListeners.add(refresh);
+    return () => {
+      alive = false;
+      artListeners.delete(refresh);
+    };
+  }, []);
+  return list;
 }

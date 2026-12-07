@@ -116,7 +116,7 @@ Behind a parent gate (a PIN, or a "hold for 3 seconds + simple sum" check):
 
 ## 4. Roadmap
 
-### Phase 0 — Foundation
+### Phase 0 — Foundation ✅
 - Vite + React + TS scaffold, PWA (manifest, icons, offline cache).
 - Shell: launcher with activity tiles, Home button, parent gate.
 - `kit/storage`, `kit/ui` basics.
@@ -124,13 +124,21 @@ Behind a parent gate (a PIN, or a "hold for 3 seconds + simple sum" check):
 
 **Done when:** the empty launcher installs on the Chromebook and opens offline.
 
-### Phase 1 — Dot & Draw (first activity) + image library
+### Phase 1 — Dot & Draw (first activity) + image library ✅
 - Parent: upload, web search, paste link; tag and title images.
 - Dot generation: edge detection → contours → evenly spaced dots, with sliders for
   spacing and detail, faint-guide toggle, live preview.
 - Child: trace the dots, then colour (brush, crayon, bucket fill, eraser, undo).
 - Save artwork to the gallery.
-- Starter packs: planets, continents, lab equipment.
+- Starter packs: space (sun, Earth, Moon, Jupiter, Saturn, rocket, telescope) and science
+  lab (beaker, flask, test tubes, microscope, magnifier, magnet, light bulb, atom), drawn
+  for this project as outlines. Continents are not built in yet (real map outlines need
+  map data); parents can search "Africa map" etc. in the meantime.
+
+How dots are made (`src/kit/vision/dots.ts`): the picture is drawn at 512 px; drawings
+use their dark lines, photos use their strongest edges (adaptive threshold); lines are
+thinned to 1 px, specks dropped, chains traced, and a dot placed every *spacing* px.
+Parents tune *Picture type*, *Detail*, *Dots* and a *faint outline* per picture.
 
 ### Phase 2 — Reuse the drawing engine
 - **Coloring Book**: line art with bucket fill that stays inside the lines.

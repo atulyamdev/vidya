@@ -1,144 +1,57 @@
-import { useEffect, useState } from 'react';
-import { activities } from '../apps/registry';
-import { requestPersistentStorage, updateSettings, useSettings } from '../kit/storage';
-import { BigButton, IconButton, Toggle } from '../kit/ui';
+import { IconButton } from '../kit/ui';
 import { BackIcon } from '../kit/ui/icons';
-import { useInstallPrompt } from '../shell/updates';
+import { navigate, type ParentPage } from '../shell/router';
+import { AddPage } from './AddPage';
+import { GalleryPage } from './GalleryPage';
+import { ImagePage } from './ImagePage';
+import { LibraryPage } from './LibraryPage';
+import { ParentHome, type UpdateState } from './ParentHome';
+import './parent.css';
 
-export interface UpdateState {
-  offlineReady: boolean;
-  needRefresh: boolean;
-  applyUpdate: () => void;
-}
+export type { UpdateState };
 
-/** Grown-up settings. Reached only through the ParentGate. */
+const TITLES: Record<ParentPage, string> = {
+  home: 'Parent zone',
+  library: 'Picture library',
+  add: 'Add pictures',
+  image: 'Picture & dots',
+  gallery: 'Gallery',
+};
+
+/** Grown-up area. Reached only through the ParentGate. */
 export function ParentZone({
+  page = 'home',
+  arg,
   onExit,
   onChangePin,
   updates,
 }: {
+  page?: ParentPage;
+  arg?: string;
   onExit: () => void;
   onChangePin: () => void;
   updates: UpdateState;
 }) {
-  const settings = useSettings();
-  const install = useInstallPrompt();
-  const [persisted, setPersisted] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    navigator.storage?.persisted?.().then(setPersisted);
-  }, []);
-
-  if (!settings) return null;
-
-  const toggleActivity = (id: string, show: boolean) =>
-    updateSettings({
-      hiddenActivities: show
-        ? settings.hiddenActivities.filter((x) => x !== id)
-        : [...settings.hiddenActivities, id],
-    });
+  const back = () => {
+    if (page === 'home') onExit();
+    else if (page === 'add' || page === 'image') navigate({ name: 'parent', page: 'library' });
+    else navigate({ name: 'parent' });
+  };
 
   return (
     <main className="screen parent">
       <header className="parent__bar">
-        <IconButton label="Back to the kids' home screen" onClick={onExit}>
+        <IconButton label={page === 'home' ? "Back to the kids' home screen" : 'Back'} onClick={back}>
           <BackIcon />
         </IconButton>
-        <h1>Parent zone</h1>
+        <h1>{TITLES[page]}</h1>
       </header>
-
       <div className="scroll">
-        <div className="parent__body">
-          <section className="card">
-            <h2>Activities</h2>
-            {activities.length === 0 ? (
-              <p>Activities appear here as they are added. Next up: Dot &amp; Draw.</p>
-            ) : (
-              activities.map((a) => (
-                <div className="row" key={a.id}>
-                  <div className="row__text">
-                    <strong>{a.title}</strong>
-                    <span>
-                      Ages {a.ages[0]}–{a.ages[1]} · {a.subjects.join(', ')}
-                    </span>
-                  </div>
-                  <Toggle
-                    label={`Show ${a.title}`}
-                    checked={!settings.hiddenActivities.includes(a.id)}
-                    onChange={(v) => toggleActivity(a.id, v)}
-                  />
-                </div>
-              ))
-            )}
-          </section>
-
-          <section className="card">
-            <h2>Settings</h2>
-            <div className="row">
-              <div className="row__text">
-                <strong>Sounds</strong>
-                <span>Taps, cheers and read-aloud</span>
-              </div>
-              <Toggle label="Sounds" checked={settings.soundOn} onChange={(v) => updateSettings({ soundOn: v })} />
-            </div>
-            <div className="row">
-              <div className="row__text">
-                <strong>Parent PIN</strong>
-                <span>Protects this screen</span>
-              </div>
-              <BigButton variant="secondary" onClick={onChangePin}>
-                Change
-              </BigButton>
-            </div>
-          </section>
-
-          <section className="card">
-            <h2>App</h2>
-            <div className="row">
-              <div className="row__text">
-                <strong>Version {__APP_VERSION__}</strong>
-                <span>
-                  {updates.needRefresh
-                    ? 'A new version is ready.'
-                    : updates.offlineReady || navigator.serviceWorker?.controller
-                      ? 'Works offline.'
-                      : 'Getting ready for offline use…'}
-                </span>
-              </div>
-              {updates.needRefresh ? (
-                <BigButton onClick={updates.applyUpdate}>Update now</BigButton>
-              ) : (
-                <span className="badge">Up to date</span>
-              )}
-            </div>
-            {!install.installed && (
-              <div className="row">
-                <div className="row__text">
-                  <strong>Install on this Chromebook</strong>
-                  <span>Adds Vidya to the launcher and shelf, full-screen.</span>
-                </div>
-                {install.canInstall ? (
-                  <BigButton onClick={install.install}>Install</BigButton>
-                ) : (
-                  <span className="badge badge--warn">Use Chrome's Install icon</span>
-                )}
-              </div>
-            )}
-            <div className="row">
-              <div className="row__text">
-                <strong>Keep drawings safe</strong>
-                <span>Stops Chrome from clearing Vidya's saved data when space runs low.</span>
-              </div>
-              {persisted ? (
-                <span className="badge">Protected</span>
-              ) : (
-                <BigButton variant="secondary" onClick={async () => setPersisted(await requestPersistentStorage())}>
-                  Protect
-                </BigButton>
-              )}
-            </div>
-          </section>
-        </div>
+        {page === 'home' && <ParentHome onChangePin={onChangePin} updates={updates} />}
+        {page === 'library' && <LibraryPage />}
+        {page === 'add' && <AddPage />}
+        {page === 'image' && arg && <ImagePage id={arg} />}
+        {page === 'gallery' && <GalleryPage />}
       </div>
     </main>
   );

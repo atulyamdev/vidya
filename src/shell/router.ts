@@ -7,12 +7,18 @@ import { useEffect, useState } from 'react';
 export type Route =
   | { name: 'home' }
   | { name: 'activity'; id: string }
-  | { name: 'parent' };
+  | { name: 'parent'; page?: ParentPage; arg?: string };
+
+export type ParentPage = 'home' | 'library' | 'add' | 'image' | 'gallery';
+const PARENT_PAGES: ParentPage[] = ['home', 'library', 'add', 'image', 'gallery'];
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'app' && parts[1]) return { name: 'activity', id: decodeURIComponent(parts[1]) };
-  if (parts[0] === 'parent') return { name: 'parent' };
+  if (parts[0] === 'parent') {
+    const page = PARENT_PAGES.find((p) => p === parts[1]) ?? 'home';
+    return { name: 'parent', page, arg: parts[2] ? decodeURIComponent(parts[2]) : undefined };
+  }
   return { name: 'home' };
 }
 
@@ -20,8 +26,11 @@ export function hrefFor(route: Route): string {
   switch (route.name) {
     case 'activity':
       return `#/app/${encodeURIComponent(route.id)}`;
-    case 'parent':
-      return '#/parent';
+    case 'parent': {
+      const page = route.page && route.page !== 'home' ? `/${route.page}` : '';
+      const arg = route.arg ? `/${encodeURIComponent(route.arg)}` : '';
+      return `#/parent${page}${arg}`;
+    }
     default:
       return '#/';
   }

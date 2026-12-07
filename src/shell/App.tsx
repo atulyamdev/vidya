@@ -24,7 +24,15 @@ export function App() {
   if (route.name === 'activity') {
     screen = <ActivityHost id={route.id} />;
   } else if (route.name === 'parent' && unlocked) {
-    screen = <ParentZone onExit={leaveParent} onChangePin={() => setGate('change-pin')} updates={updates} />;
+    screen = (
+      <ParentZone
+        page={route.page}
+        arg={route.arg}
+        onExit={leaveParent}
+        onChangePin={() => setGate('change-pin')}
+        updates={updates}
+      />
+    );
   } else {
     screen = <Launcher onParent={() => setGate('open')} />;
   }

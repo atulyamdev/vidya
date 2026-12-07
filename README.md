@@ -12,8 +12,12 @@ built around pictures a parent chooses (planets, continents, science equipmentâ€
 
 ## Status
 
-Phase 0 (foundation) is built: launcher, parent zone behind a PIN, offline support and
-automatic deploys. Next: Phase 1, Dot & Draw.
+- **Phase 0 (foundation):** done: launcher, parent zone behind a PIN, offline support,
+  automatic deploys.
+- **Phase 1 (Dot & Draw + picture library):** done: parents add pictures (upload/Drive,
+  Wikimedia or Openverse search, link) and tune their dots; kids join the dots, colour,
+  undo, and save to the gallery. Built-in packs: Space (7) and Science lab (8).
+- Next: Phase 2 (Colouring Book, Trace Letters & Numbers, Jigsaw).
 
 ## Develop
 
