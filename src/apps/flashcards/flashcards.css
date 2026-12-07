@@ -1,0 +1,131 @@
+.fc-mode {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 24px;
+}
+.fc-mode h1 { font-size: 2rem; }
+.fc-mode__options { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+.fc-mode__btn {
+  width: clamp(200px, 26vw, 280px);
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 32px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--line), 0 10px 24px rgb(0 0 0 / 0.07);
+  transition: transform 0.08s ease;
+}
+.fc-mode__btn span { font-size: 5rem; line-height: 1; }
+.fc-mode__btn:active { transform: translateY(3px) scale(0.97); }
+
+.fc {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 104px 24px 24px;
+  position: relative;
+}
+.fc__side { display: flex; flex-direction: column; gap: 12px; }
+
+/* Look & listen */
+.fc-look { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 40px); min-height: 0; touch-action: pan-y; }
+.fc-look__arrow { flex: none; width: 88px; height: 88px; }
+.fc-card {
+  height: min(100%, 72vw);
+  aspect-ratio: 4 / 5;
+  max-width: 70vw;
+  border: none;
+  border-radius: 36px;
+  background: #fff;
+  box-shadow: 0 8px 0 var(--line), 0 16px 40px rgb(43 35 64 / 0.1);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 7% 7% 5%;
+  gap: 4%;
+  cursor: pointer;
+  animation: fc-in 0.3s ease;
+}
+.fc-card img { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
+.fc-card__name { font-size: clamp(1.8rem, 4.2vh, 3rem); font-weight: 800; color: var(--ink); }
+@keyframes fc-in { from { transform: scale(0.92); opacity: 0; } }
+.fc-progress {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+/* Find it */
+.fc-find { display: grid; grid-template-rows: auto 1fr auto; gap: 20px; min-height: 0; justify-items: center; }
+.fc-find__prompt {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  padding: 8px 26px 8px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--line);
+}
+.fc-find__say { width: 64px; height: 64px; background: var(--accent); color: #fff; }
+.fc-find__word { font-size: 1.9rem; font-weight: 800; white-space: nowrap; }
+.fc-find__choices {
+  grid-row: 2;
+  align-self: center;
+  display: grid;
+  gap: clamp(12px, 2.4vw, 28px);
+  grid-template-columns: repeat(var(--c, 4), 1fr);
+  width: min(100%, calc((100dvh - 230px) * var(--c, 4) / var(--r, 1)));
+}
+.fc-find__choices.n2 { --c: 2; }
+.fc-find__choices.n3 { --c: 3; }
+.fc-find__choices.n4 { --c: 4; }
+.fc-choice {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 28px;
+  background: #fff;
+  padding: 12%;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--line), 0 10px 22px rgb(0 0 0 / 0.07);
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.fc-choice img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.fc-choice:active { transform: translateY(3px) scale(0.97); }
+.fc-choice.is-right { box-shadow: 0 0 0 8px #8AC926, 0 10px 22px rgb(0 0 0 / 0.07); transform: scale(1.06); }
+.fc-choice.is-wrong { opacity: 0.35; animation: fc-shake 0.4s ease; }
+.fc-choice.is-dim { opacity: 0.3; }
+@keyframes fc-shake {
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+.fc-stars { grid-row: 3; display: flex; gap: 6px; font-size: 2.2rem; color: #E8E0D2; }
+.fc-stars.is-big { grid-row: 2; align-self: center; font-size: clamp(3rem, 7vw, 5rem); flex-wrap: wrap; justify-content: center; }
+.fc-stars .is-gold { color: #FFC23D; }
+.fc-stars .is-silver { color: #B9C2CC; }
+.fc-stars .is-now { color: #FFE3A3; }
+
+@media (orientation: portrait) {
+  .fc { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .fc__side { flex-direction: row; justify-content: center; }
+  .fc-card { height: auto; width: min(70vw, 560px); }
+  .fc-find__choices.n4 { --c: 2; --r: 2; }
+  .fc-find__choices { width: min(100%, 640px); }
+}

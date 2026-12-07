@@ -7,6 +7,14 @@
 4. **Icon:** add `public/icons/apps/<id>.svg` — simple, bold, recognisable without text.
 5. **Reuse the kit** before writing new code: `kit/canvas`, `kit/library`, `kit/ui`,
    `kit/feedback`, `kit/storage`. If something is generally useful, put it in `kit/`.
+   Handy pieces:
+   - `PicturePicker` (choose one picture) and `TopicPicker` (choose a whole group)
+     in `kit/library`
+   - `PaintStudio` in `kit/canvas` for anything you draw or colour on
+   - `shuffle` / `sample` in `kit/random.ts`
+   - `playSound` (`tap`, `pop`, `flip`, `oops`, `cheer`…), `speak` and `confetti` in
+     `kit/feedback`
+   - the `done-bar` / `done-inline` classes for "Play again" at the end of a game
 6. **Check the kid-safe rules** (see [PLAN.md §3](PLAN.md#kid-safe-ux-rules)):
    - [ ] Touch targets ≥ 64 px; usable with a finger and a stylus
    - [ ] Playable without reading (icons, colour, spoken prompts)
@@ -15,4 +23,5 @@
    - [ ] Progress/artwork saved through `kit/storage`
 7. **Test** in Chrome device mode at 1366×768 landscape and in tablet portrait, then on
    the Chromebook itself.
-8. **Ship:** open a pull request; merging to `main` deploys it.
+8. **Ship:** bump `version` in `package.json` (it shows on the launcher), open a pull
+   request; merging to `main` deploys it.

@@ -279,7 +279,7 @@ function Puzzle({
         </IconButton>
       </aside>
       {done && (
-        <div className="jig__done">
+        <div className="done-bar">
           <BigButton
             onClick={() => {
               playSound('pop');

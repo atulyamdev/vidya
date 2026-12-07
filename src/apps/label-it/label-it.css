@@ -1,0 +1,113 @@
+.label-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #FBF7F0; border-radius: 16px; padding: 8px; pointer-events: none; }
+
+.lbl {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 220px) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'top top side' 'stage bank side';
+  gap: 16px 20px;
+  padding: 24px;
+  position: relative;
+}
+.lbl__top { grid-area: top; display: flex; justify-content: center; padding-left: 88px; min-height: 80px; align-items: center; }
+.lbl__prompt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  padding: 8px 26px 8px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--line);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.lbl__say { width: 64px; height: 64px; background: var(--accent); color: #fff; }
+.lbl__side { grid-area: side; display: flex; flex-direction: column; gap: 12px; padding-top: 80px; }
+
+.lbl__stage-wrap { grid-area: stage; container-type: size; min-height: 0; min-width: 0; display: grid; place-items: center; }
+.lbl__stage {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--aspect));
+  aspect-ratio: var(--aspect);
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--line), 0 12px 30px rgb(43 35 64 / 0.08);
+}
+.lbl__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lbl__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.lbl__lines line { stroke: #C9B8F0; stroke-width: 3; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+.lbl__lines circle { fill: #7B61FF; }
+.lbl__lines .is-filled line { stroke: #8AC926; stroke-dasharray: none; }
+.lbl__lines .is-filled circle { fill: #8AC926; }
+
+.lbl-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: clamp(84px, 11cqw, 130px);
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 3px dashed #B9A6E8;
+  background: #F7F3FF;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: default;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.lbl-slot.is-hot { transform: translate(-50%, -50%) scale(1.12); background: #FFF1E2; border-color: var(--accent); }
+.lbl-slot.is-filled { border: 3px solid #8AC926; background: #F1FBE4; cursor: pointer; animation: lbl-pop 0.3s ease; }
+@keyframes lbl-pop { 50% { transform: translate(-50%, -50%) scale(1.15); } }
+
+.lbl__bank { grid-area: bank; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.lbl-chip {
+  min-height: 64px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 18px;
+  background: #7B61FF;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 5px 0 #5B43D6;
+}
+.lbl-chip.is-lifted { opacity: 0.3; }
+.lbl-chip.is-shaking { animation: lbl-shake 0.4s ease; }
+.lbl-chip--drag {
+  position: fixed;
+  z-index: 1002;
+  transform: translate(-50%, -50%) scale(1.08);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  box-shadow: 0 14px 30px rgb(43 35 64 / 0.3);
+}
+@keyframes lbl-shake {
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+/* Wide pictures (the planets): words in rows under the picture. */
+.lbl--wide {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 'top side' 'stage side' 'bank side';
+}
+.lbl--wide .lbl__bank { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.lbl--wide .done-inline--column { flex-direction: row; }
+
+@media (orientation: portrait) {
+  .lbl, .lbl--wide {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: 'top' 'stage' 'bank' 'side';
+  }
+  .lbl__bank { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .lbl__side { flex-direction: row; justify-content: center; padding-top: 0; }
+}

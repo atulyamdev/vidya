@@ -16,6 +16,7 @@ export function Launcher({ onParent }: { onParent: () => void }) {
         <div className="launcher__brand">
           <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
           <h1>Vidya</h1>
+          <span className="launcher__version" title="App version">v{__APP_VERSION__}</span>
         </div>
         <HoldButton label="Grown-ups: hold to open settings" onHold={onParent}>
           <LockIcon />

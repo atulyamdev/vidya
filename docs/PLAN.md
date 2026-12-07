@@ -156,12 +156,21 @@ Parents tune *Picture type*, *Detail*, *Dots* and a *faint outline* per picture.
 - Built-in packs grew to 103 outline drawings in 9 packs: Space, Science, My body,
   Computers & gadgets, Vehicles, Around the house, Nature & weather, Food, Animals.
 
-### Phase 3 — Learning games on the same library
-- **Memory Match**: flip cards to pair images (or image ↔ spoken name).
-- **Label It**: drag names onto a picture (planets in order, continents on a world map,
-  parts of a microscope).
-- **Flashcards**: big picture, name read aloud (Web Speech API), "tap the Mars" quiz.
-- **Sort It**: drag items into groups (planets vs. moons, land vs. water animals).
+### Phase 3 — Learning games on the same library ✅
+- **Memory Match**: pick a topic (any pack, the parent's pictures, or everything) and
+  6 / 12 / 16 cards; every flip says the picture's name.
+- **Flashcards**: *Look & listen* (big picture, name read aloud, arrows or swipe) and
+  *Find it!* (8 rounds of "find… Mars!" with 4 choices, gold star for a first try).
+- **Sort It**: drag (or tap) each picture into the right group: Planet or not,
+  Living or not living, Sky or ground, Healthy or treat, Body or gadget, and
+  Space / animal / vehicle. Sets live in `src/apps/sort-it/sorts.ts`.
+- **Label It**: drag words onto a picture: My face, Parts of a plant, Planets in order,
+  Parts of a microscope (pictures in `public/labels/`, slots in
+  `src/apps/label-it/scenes.ts`). Tapping a word reads it aloud.
+  Later: continents on a world map (needs map outlines).
+- Shared: `TopicPicker`, `kit/random.ts`, `flip`/`oops` sounds, end-of-game buttons.
+- The launcher shows the app version (e.g. `v0.4.0`) so you can tell when an update
+  has arrived.
 
 ### Phase 4 — Motivation and parent insight
 - Sticker book: earn stickers for finishing activities.

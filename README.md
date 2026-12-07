@@ -20,7 +20,9 @@ built around pictures a parent chooses (planets, continents, science equipmentâ€
 - **Phase 2 (Colouring Book, Trace Letters & Numbers, Jigsaw):** done, plus lighter dots
   that colour hides, a colour chooser, print / save as PDF, and 103 built-in pictures
   in 9 packs.
-- Next: Phase 3 (Memory Match, Label It, Flashcards, Sort It).
+- **Phase 3 (Memory Match, Flashcards, Sort It, Label It):** done; the launcher now
+  shows the version number.
+- Next: Phase 4 (stickers, parent dashboard, backup/restore).
 
 ## Develop
 

@@ -26,3 +26,27 @@
 .picker-card:active { transform: translateY(3px) scale(0.97); }
 .picker-card img { width: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
 
+
+/* Topic tiles (a whole group of pictures). */
+.topic__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  padding: 8px 28px 28px;
+}
+.topic-card {
+  border: none;
+  border-radius: 28px;
+  background: #fff;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: 0 6px 0 var(--line), 0 10px 22px rgb(0 0 0 / 0.06);
+  transition: transform 0.08s ease;
+}
+.topic-card:active { transform: translateY(3px) scale(0.97); }
+.topic-card__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.topic-card__thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #FBF7F0; border-radius: 14px; padding: 6px; pointer-events: none; }
+.topic-card__title { font-size: 1.35rem; font-weight: 800; }

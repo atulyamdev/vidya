@@ -31,7 +31,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = '
   osc.stop(t + dur + 0.02);
 }
 
-export type SoundName = 'tap' | 'pop' | 'splash' | 'cheer' | 'undo';
+export type SoundName = 'tap' | 'pop' | 'splash' | 'cheer' | 'undo' | 'flip' | 'oops';
 
 export function playSound(name: SoundName) {
   switch (name) {
@@ -50,6 +50,15 @@ export function playSound(name: SoundName) {
     case 'undo':
       tone(500, 0, 0.08, 'triangle', 0.12);
       tone(380, 0.06, 0.1, 'triangle', 0.12);
+      break;
+    case 'flip':
+      tone(420, 0, 0.05, 'triangle', 0.1);
+      tone(620, 0.03, 0.06, 'triangle', 0.1);
+      break;
+    case 'oops':
+      // Gentle, not a buzzer: a soft falling "hmm".
+      tone(330, 0, 0.14, 'sine', 0.12);
+      tone(262, 0.1, 0.18, 'sine', 0.12);
       break;
     case 'cheer':
       [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.25, 'triangle', 0.16));
